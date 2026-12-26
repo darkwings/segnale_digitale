@@ -1,0 +1,16 @@
+{
+  "name": "La tua pagina",
+  "handle": "@latuapagina",
+  "lang": "it",
+  "colors": {
+    "accent": "#3DDC97",
+    "ink": "#0B0B0C",
+    "panel": "#16181D",
+    "paper": "#F5F2EC"
+  },
+  "mark": "",
+  "tagline": "Una promessa in [sei parole], non di più",
+  "end_cta": "Salva il post e segui @latuapagina",
+  "voice": "en-US-AvaMultilingualNeural",
+  "voice_rate": "+8%"
+}

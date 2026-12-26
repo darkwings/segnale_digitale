@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import { paths, rich, url, zip, type Lang } from '../site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const it = lang === 'it';
+const name = it ? 'pagina-faceless' : 'faceless-page';
+const first = it ? 'Imposta la mia pagina faceless' : 'Set up my faceless page';
+const install = `mkdir -p .claude/skills
+unzip ${name}.zip -d .claude/skills
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r .claude/skills/${name}/requirements.txt`;
+const manual = `cp .claude/skills/${name}/brand.example.json brand.json
+mkdir -p posts && cp -r .claude/skills/${name}/example/carousel posts/${it ? 'prova' : 'test'}
+python3 .claude/skills/${name}/scripts/render.py posts/${it ? 'prova' : 'test'}/carousel.json`;
+---
+<Base lang={lang} title={it ? 'Il kit per una pagina faceless | Segnale' : 'The faceless page kit | Segnale'} alt={paths.kit} current="kit"
+  description={it ? 'Skill per Claude e motore per creare caroselli, storie e reel Instagram da un file di testo. Installazione, requisiti e licenze.' : 'A Claude skill and an engine that create Instagram carousels, stories and reels from a text file. Installation, requirements and licences.'}>
+  <div class="wrap page">
+    <header>
+      <h1 set:html={rich(it ? 'Il kit, [pronto da usare]' : 'The kit, [ready to use]')} />
+      <p class="lead">{it ? 'Una cartella sola: le istruzioni per Claude e il motore che trasforma un file di testo in post.' : 'A single folder: the instructions for Claude and the engine that turns a text file into posts.'}</p>
+      <a class="btn" href={url(zip[lang])} download>{it ? 'Scarica il kit' : 'Download the kit'}</a>
+    </header>
+    {it ? (
+      <div class="prose">
+        <h2>Cosa contiene</h2>
+        <table>
+          <thead><tr><th>File</th><th>A cosa serve</th></tr></thead>
+          <tbody>
+            <tr><td>SKILL.md</td><td>Il metodo di questa guida, scritto per Claude: scelta della notizia, verifica, foto, testi, consegna.</td></tr>
+            <tr><td>render.py</td><td>Crea slide, storie, caption e anteprima. Controlla numero di parole, crediti e testi troppo lunghi.</td></tr>
+            <tr><td>reel.py</td><td>Crea il reel con voce, sottotitoli e copertina.</td></tr>
+            <tr><td>commons.py, pexels.py</td><td>Cercano foto e clip con licenza libera e scrivono il credito.</td></tr>
+            <tr><td>brand.example.json</td><td>Il modello per nome, colori e logo della tua pagina.</td></tr>
+            <tr><td>example/</td><td>Un carosello e un reel completi, da cui partire.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Cosa ti serve</h2>
+        <ul>
+          <li><strong>Python 3.10</strong> o successivo e <strong>Google Chrome</strong>.</li>
+          <li>Per i reel, anche <strong>Node.js</strong> e <strong>ffmpeg</strong>.</li>
+          <li><strong>Claude Code</strong>, se vuoi che ricerca e testi li prepari Claude. Si usa con un abbonamento a pagamento.</li>
+        </ul>
+        <p>Il resto è gratuito, entro i limiti descritti più sotto.</p>
+
+        <h2>Installa</h2>
+        <p>Crea una cartella per la tua pagina, mettici il file scaricato e apri il terminale lì dentro.</p>
+        <pre class="code" tabindex="0"><code id="install">{install}</code></pre>
+        <button class="btn line" type="button" data-copy="install" data-copied="Copiato">Copia</button>
+        <p>Su Windows, al posto di <code>source .venv/bin/activate</code> usa <code>.venv\Scripts\activate</code>.</p>
+        <p>Poi apri Claude Code nella stessa cartella e scrivi: <strong>{first}</strong>. Ti farà qualche domanda su argomento, nome e colori.</p>
+
+        <h2>Senza Claude</h2>
+        <p>Il motore funziona anche da solo. Questi comandi generano il carosello di esempio con il tuo marchio.</p>
+        <pre class="code" tabindex="0"><code id="manual">{manual}</code></pre>
+        <button class="btn line" type="button" data-copy="manual" data-copied="Copiato">Copia</button>
+
+        <h2>Chiavi e segreti</h2>
+        <p>Nessuna chiave è obbligatoria. Per usare Pexels ne serve una gratuita, da mettere nella variabile d'ambiente <code>PEXELS_API_KEY</code>. Non scriverla mai in un file del progetto, soprattutto se il repository è pubblico.</p>
+
+        <h2>Limiti da conoscere</h2>
+        <ul>
+          <li><strong>Remotion</strong>, il motore dei video, è gratuito per singoli e aziende fino a 3 persone. Oltre serve una <a href="https://www.remotion.dev/docs/license">licenza a pagamento</a>.</li>
+          <li><strong>edge-tts</strong>, la voce, è un progetto non ufficiale e i diritti per l'uso commerciale non sono documentati. Per un'attività scegli un servizio vocale con licenza.</li>
+          <li><strong>Pexels</strong> permette 200 richieste all'ora e 20.000 al mese.</li>
+          <li><strong>Wikimedia Commons</strong> a volte risponde "troppe richieste". Il kit riprova, poi passa a Pexels.</li>
+        </ul>
+      </div>
+    ) : (
+      <div class="prose">
+        <h2>What's inside</h2>
+        <table>
+          <thead><tr><th>File</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>SKILL.md</td><td>This guide's method, written for Claude: choosing the story, checking it, photos, texts, hand-over.</td></tr>
+            <tr><td>render.py</td><td>Creates slides, stories, caption and preview. Checks word counts, credits and texts that are too long.</td></tr>
+            <tr><td>reel.py</td><td>Creates the reel with voice, subtitles and cover.</td></tr>
+            <tr><td>commons.py, pexels.py</td><td>Find photos and clips with a free licence and write the credit.</td></tr>
+            <tr><td>brand.example.json</td><td>The template for your page's name, colours and logo.</td></tr>
+            <tr><td>example/</td><td>A complete carousel and reel to start from.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>What you need</h2>
+        <ul>
+          <li><strong>Python 3.10</strong> or later and <strong>Google Chrome</strong>.</li>
+          <li>For reels, also <strong>Node.js</strong> and <strong>ffmpeg</strong>.</li>
+          <li><strong>Claude Code</strong>, if you want Claude to do the research and writing. It requires a paid subscription.</li>
+        </ul>
+        <p>Everything else is free, within the limits described below.</p>
+
+        <h2>Install</h2>
+        <p>Create a folder for your page, put the downloaded file in it and open a terminal there.</p>
+        <pre class="code" tabindex="0"><code id="install">{install}</code></pre>
+        <button class="btn line" type="button" data-copy="install" data-copied="Copied">Copy</button>
+        <p>On Windows, use <code>.venv\Scripts\activate</code> instead of <code>source .venv/bin/activate</code>.</p>
+        <p>Then open Claude Code in the same folder and type: <strong>{first}</strong>. It will ask you a few questions about topic, name and colours.</p>
+
+        <h2>Without Claude</h2>
+        <p>The engine also works on its own. These commands generate the example carousel with your brand.</p>
+        <pre class="code" tabindex="0"><code id="manual">{manual}</code></pre>
+        <button class="btn line" type="button" data-copy="manual" data-copied="Copied">Copy</button>
+
+        <h2>Keys and secrets</h2>
+        <p>No key is required. To use Pexels you need a free one, stored in the <code>PEXELS_API_KEY</code> environment variable. Never write it in a project file, above all if the repository is public.</p>
+
+        <h2>Limits to know about</h2>
+        <ul>
+          <li><strong>Remotion</strong>, the video engine, is free for individuals and companies of up to 3 people. Beyond that you need a <a href="https://www.remotion.dev/docs/license">paid licence</a>.</li>
+          <li><strong>edge-tts</strong>, the voice, is an unofficial project and its rights for commercial use are not documented. For a business, choose a licensed voice service.</li>
+          <li><strong>Pexels</strong> allows 200 requests an hour and 20,000 a month.</li>
+          <li><strong>Wikimedia Commons</strong> sometimes answers "too many requests". The kit tries again, then moves to Pexels.</li>
+        </ul>
+      </div>
+    )}
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: clamp(28px, 5vw, 72px) clamp(56px, 8vw, 110px); }
+  .lead { margin: 24px 0 32px; }
+  .prose { margin-top: clamp(48px, 7vw, 88px); max-width: 860px; }
+  .prose td:first-child { white-space: nowrap; }
+  .prose button { margin-top: 14px; }
+  @media (max-width: 560px) { .prose td:first-child { white-space: normal; } }
+</style>

@@ -1,0 +1,99 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Covers from '../components/Covers.astro';
+import Carousel from '../components/Carousel.astro';
+import Reel from '../components/Reel.astro';
+import { paths, plain, rich, steps, ui, url, type Lang } from '../site';
+
+interface Props { lang: Lang; entry: CollectionEntry<'guide'> }
+const { lang, entry } = Astro.props;
+const t = ui[lang], d = entry.data;
+const lists = { it: await steps('it'), en: await steps('en') };
+const n = lists[lang].length;
+const href = (l: Lang, s: number) => `${paths.guide[l]}${lists[l][s - 1].data.slug}/`;
+const alt = { it: href('it', d.step), en: href('en', d.step) };
+const prev = d.step > 1 ? href(lang, d.step - 1) : paths.home[lang];
+const next = d.step < n ? href(lang, d.step + 1) : paths.kit[lang];
+const { Content } = await render(entry);
+const img = (f: string, w: number, h: number, a: string) => ({ src: url(`/media/${lang}/${f}`), width: w, height: h, alt: a });
+const it = lang === 'it';
+const slide = { 1: '02', 3: '04', 8: '07' }[d.step];
+---
+<Base lang={lang} title={`${plain(d.title)} | Segnale`} description={d.lead} alt={alt} current="guide">
+  <article class="wrap">
+    <header>
+      <p class="kick">{t.step} {d.step}: {d.short}</p>
+      <h1 set:html={rich(d.title)} />
+      <p class="lead">{d.lead}</p>
+    </header>
+    <div class="cols">
+      <div class="prose">
+        <Content />
+      </div>
+      <aside>
+        <div class="fig">
+          {slide && <img {...img(`slide-${slide}.webp`, 810, 1013, it ? 'Slide di esempio' : 'Example slide')} />}
+          {d.step === 2 && <div class="pair"><img {...img('slide-01.webp', 810, 1013, it ? 'Copertina con il marchio Segnale, arancio' : 'Cover with the Segnale brand, orange')} /><img {...img('brand-green.webp', 540, 675, it ? 'La stessa copertina con un marchio verde' : 'The same cover with a green brand')} /></div>}
+          {d.step === 4 && <Covers lang={lang} only={['asml']} />}
+          {d.step === 5 && <Carousel lang={lang} />}
+          {d.step === 6 && <div class="pair"><img {...img('story-1.webp', 540, 960, it ? 'Storia con la notizia e lo spazio per il link' : 'Story with the news and room for the link')} /><img {...img('story-2.webp', 540, 960, it ? 'Storia con la domanda e lo spazio per il sondaggio' : 'Story with the question and room for the poll')} /></div>}
+          {d.step === 7 && <Reel lang={lang} />}
+        </div>
+      </aside>
+    </div>
+    <div class="act">
+      <section>
+        <h2>{t.done}</h2>
+        <ul>{d.done.map((x) => <li>{x}</li>)}</ul>
+      </section>
+      <section class="ask">
+        <h2>{t.prompt}</h2>
+        <p id="prompt">{d.prompt}</p>
+        <button class="btn" type="button" data-copy="prompt" data-copied={t.copied}>{t.copy}</button>
+      </section>
+    </div>
+  </article>
+
+  <nav class="walk" slot="after" aria-label={t.guide}>
+    <div class="line"><i style={`width:${(100 * d.step) / n}%`}></i></div>
+    <div class="wrap">
+      <a href={url(prev)} rel="prev">← {t.prev}</a>
+      <span>{d.step}/{n}</span>
+      <a href={url(next)} rel="next">{d.step < n ? t.next : t.last} →</a>
+    </div>
+  </nav>
+</Base>
+
+<style>
+  article { padding-block: clamp(28px, 5vw, 72px) clamp(56px, 8vw, 110px); }
+  .kick { font: 700 1.5rem/1.1 var(--fd); letter-spacing: 0.05em; text-transform: uppercase; color: var(--signal); margin: 0 0 14px; }
+  h1 { font-size: clamp(2.9rem, 7vw, 6rem); max-width: 14em; }
+  header .lead { margin-top: 24px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); margin-top: clamp(40px, 6vw, 72px); }
+  .fig { position: sticky; top: 28px; }
+  .fig > img, .fig :global(.covers img) { width: 100%; box-shadow: 0 0 0 1px var(--line); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .pair img { width: 100%; }
+  .act { display: grid; grid-template-columns: 1fr 1.25fr; gap: 6px; margin-top: clamp(48px, 7vw, 88px); }
+  .act section { padding: clamp(24px, 3vw, 40px); background: var(--panel); }
+  .act h2 { font-size: 2rem; margin-bottom: 18px; }
+  .act ul { list-style: none; margin: 0; padding: 0; }
+  .act li { position: relative; padding-left: 34px; }
+  .act li + li { margin-top: 12px; }
+  .act li::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 18px; height: 18px; border: 2px solid var(--signal); border-radius: 5px; }
+  .act .ask { background: var(--paper); color: var(--on-paper); }
+  .ask p { margin: 0 0 24px; font-weight: 500; max-width: 42em; }
+  .ask .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .walk { position: sticky; bottom: 0; background: var(--ink); z-index: 10; }
+  .line { height: 5px; background: var(--line); }
+  .line i { display: block; height: 100%; background: var(--signal); }
+  .walk .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .walk a { font: 700 1.3rem/1 var(--fd); letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; padding-block: 18px; }
+  .walk span { color: var(--muted); font-weight: 500; font-size: 0.9375rem; }
+  @media (max-width: 900px) {
+    .cols, .act { grid-template-columns: minmax(0, 1fr); }
+    .fig { position: static; max-width: 440px; margin-inline: auto; }
+    aside { order: -1; }
+  }
+</style>

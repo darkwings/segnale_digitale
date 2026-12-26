@@ -1,0 +1,64 @@
+{
+  "pillar": "Method",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Faceless pages",
+      "image": "../../cover.jpg",
+      "image_position": "center 20%",
+      "title": "An Instagram page [without a face], one post at a time",
+      "credit": "Original illustration"
+    },
+    {
+      "type": "text",
+      "kicker": "The idea",
+      "title": "You don't need [your face]",
+      "body": "You need a clear promise: what you cover, for whom, how often. A new visitor should get it in three seconds."
+    },
+    {
+      "type": "number",
+      "kicker": "The rule that matters",
+      "number": "30 words",
+      "body": "is the limit for every inner slide. If it doesn't fit, you have two ideas: split them."
+    },
+    {
+      "type": "text",
+      "kicker": "Sources",
+      "title": "Source first, [post second]",
+      "body": "Every number comes from the original release or document. If it's a rumour, say so."
+    },
+    {
+      "type": "list",
+      "kicker": "Photos",
+      "title": "Three places [to look]",
+      "items": [
+        "**Wikimedia Commons**: people, places, companies",
+        "Official **press kits**",
+        "**Pexels**: settings and objects"
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "The engine",
+      "title": "You write, [it lays out]",
+      "body": "One text file becomes slides, stories and caption. Same margins, same colours, every day."
+    },
+    {
+      "type": "why",
+      "title": "The judgement [stays yours]",
+      "body": "AI searches, writes and lays out. Choosing the story, rereading it and pressing Publish is up to you."
+    },
+    {
+      "type": "end"
+    }
+  ],
+  "caption": "An Instagram page can grow without anyone ever seeing your face. What it needs is a method that holds up every day.\n\nIt starts with a clear promise. Then one story, checked against the original source. A photo with a free licence. Eight slides, thirty words each at most.\n\nWhy it matters to you: once the method is written down, a post a day no longer depends on inspiration.\n\nWhat would your page be about?",
+  "story": {
+    "question": "Would you run a page [without a face]?",
+    "poll": [
+      "Yes",
+      "No",
+      "I already do"
+    ]
+  }
+}

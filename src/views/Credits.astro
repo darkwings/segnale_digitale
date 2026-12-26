@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { paths, rich, type Lang } from '../site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const it = lang === 'it';
+const file = (f: string) => `https://commons.wikimedia.org/wiki/File:${f}`;
+const sa4 = 'https://creativecommons.org/licenses/by-sa/4.0/';
+const photos = [
+  { cover: 'ASML', author: 'A ansems', page: file('ASML_headquarters_Veldhoven.jpg'), lic: it ? 'Pubblico dominio' : 'Public domain', url: '' },
+  { cover: 'Cloudflare', author: 'HaeB', page: file('Lava_lamp_wall_at_Cloudflare_office_-2.jpg'), lic: 'CC BY-SA 4.0', url: sa4 },
+  { cover: it ? 'AI e tasse' : 'AI and taxes', author: 'BMW Werk Leipzig', page: file('BMW_Leipzig_MEDIA_050719_Download_Karosseriebau_max.jpg'), lic: 'CC BY-SA 2.0 DE', url: 'https://creativecommons.org/licenses/by-sa/2.0/de/' },
+];
+---
+<Base lang={lang} title={it ? 'Crediti | Segnale' : 'Credits | Segnale'} alt={paths.credits} current="credits"
+  description={it ? 'Autori e licenze di foto, caratteri e strumenti usati in questo sito.' : 'Authors and licences of the photos, typefaces and tools used on this site.'}>
+  <div class="wrap page">
+    <h1 set:html={rich(it ? 'Di chi è [cosa]' : 'Who made [what]')} />
+    <div class="prose">
+      <h2>{it ? 'Foto nelle copertine di Segnale' : 'Photos on the Segnale covers'}</h2>
+      <table>
+        <thead><tr><th>{it ? 'Copertina' : 'Cover'}</th><th>{it ? 'Autore' : 'Author'}</th><th>{it ? 'Licenza' : 'Licence'}</th></tr></thead>
+        <tbody>{photos.map((p) => <tr><td>{p.cover}</td><td><a href={p.page}>{p.author}</a></td><td>{p.url ? <a href={p.url}>{p.lic}</a> : p.lic}</td></tr>)}</tbody>
+      </table>
+      <p>{it ? 'Le foto vengono da Wikimedia Commons. Sono state ritagliate, sfumate e completate con titolo e marchio. Le copertine con foto CC BY-SA sono condivise con la stessa licenza della foto.' : 'The photos come from Wikimedia Commons. They have been cropped, faded and given a title and logo. Covers with CC BY-SA photos are shared under the same licence as the photo.'}</p>
+      <p>{it ? 'La copertina di Natale e la figura senza volto sono grafiche originali di Segnale.' : 'The Christmas cover and the faceless figure are original Segnale graphics.'}</p>
+      <h2>{it ? 'Caratteri' : 'Typefaces'}</h2>
+      <p><a href="https://github.com/jpt/barlow">Barlow Condensed</a> {it ? 'e' : 'and'} <a href="https://github.com/rsms/inter">Inter</a>, SIL Open Font License.</p>
+      <h2>{it ? 'Marchi' : 'Trademarks'}</h2>
+      <p>{it ? 'Questo sito non è affiliato a Instagram, Meta, Anthropic, Wikimedia, Pexels o alle aziende citate nelle copertine. I marchi appartengono ai rispettivi proprietari.' : 'This site is not affiliated with Instagram, Meta, Anthropic, Wikimedia, Pexels or the companies named on the covers. Trademarks belong to their owners.'}</p>
+      <p>{it ? 'Le indicazioni su licenze e diritti sono informative e non sostituiscono un parere legale.' : 'The notes on licences and rights are for information and do not replace legal advice.'}</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: clamp(28px, 5vw, 72px) clamp(56px, 8vw, 110px); }
+  .prose { margin-top: clamp(40px, 6vw, 72px); max-width: 860px; }
+</style>

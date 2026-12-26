@@ -1,0 +1,64 @@
+{
+  "pillar": "Metodo",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Pagine faceless",
+      "image": "../../cover.jpg",
+      "image_position": "center 20%",
+      "title": "Una pagina Instagram [senza volto], un post alla volta",
+      "credit": "Illustrazione originale"
+    },
+    {
+      "type": "text",
+      "kicker": "L'idea",
+      "title": "Il volto [non serve]",
+      "body": "Serve una promessa chiara: di cosa parli, a chi, ogni quanto. Chi arriva sulla pagina deve capirlo in tre secondi."
+    },
+    {
+      "type": "number",
+      "kicker": "La regola che conta",
+      "number": "30 parole",
+      "body": "è il massimo per ogni slide interna. Se non ci sta, sono due idee: dividile."
+    },
+    {
+      "type": "text",
+      "kicker": "Le fonti",
+      "title": "Prima la fonte, [poi il post]",
+      "body": "Ogni numero arriva dal comunicato o dal documento originale. Se è un'indiscrezione, lo scrivi."
+    },
+    {
+      "type": "list",
+      "kicker": "Le foto",
+      "title": "Tre posti [dove cercare]",
+      "items": [
+        "**Wikimedia Commons**: persone, luoghi, aziende",
+        "**Press kit** ufficiali",
+        "**Pexels**: ambienti e oggetti"
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "Il motore",
+      "title": "Tu scrivi, [lui impagina]",
+      "body": "Un file di testo diventa slide, storie e caption. Stessi margini, stessi colori, ogni giorno."
+    },
+    {
+      "type": "why",
+      "title": "Resta il [tuo giudizio]",
+      "body": "L'AI cerca, scrive e impagina. Scegliere la notizia, rileggere e premere Pubblica tocca a te."
+    },
+    {
+      "type": "end"
+    }
+  ],
+  "caption": "Una pagina Instagram può crescere senza che nessuno veda mai la tua faccia. Il segreto è un metodo che regge ogni giorno.\n\nSi parte da una promessa chiara. Poi una notizia, controllata sulla fonte originale. Una foto con licenza libera. Otto slide, massimo trenta parole l'una.\n\nPerché ti riguarda: se il metodo è scritto, un post al giorno smette di dipendere dall'ispirazione.\n\nDi cosa parlerebbe la tua pagina?",
+  "story": {
+    "question": "Apriresti una pagina [senza volto]?",
+    "poll": [
+      "Sì",
+      "No",
+      "Ce l'ho già"
+    ]
+  }
+}

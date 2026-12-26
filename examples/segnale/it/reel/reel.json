@@ -1,0 +1,54 @@
+{
+  "cover": {
+    "badge": "Metodo",
+    "title": "Una pagina [senza volto]",
+    "image": "../../cover.jpg",
+    "image_position": "center 20%"
+  },
+  "scenes": [
+    {
+      "say": "Dietro questa pagina non c'è nessun volto. C'è un metodo, e funziona ogni giorno.",
+      "motion": {
+        "kind": "people",
+        "n": 9,
+        "every": 5
+      },
+      "on_word": "metodo"
+    },
+    {
+      "say": "Si parte da una notizia. Si controlla sulla fonte originale. E si cerca una foto con licenza libera.",
+      "icons": [
+        [
+          "search",
+          "notizia"
+        ],
+        [
+          "check",
+          "controlla"
+        ],
+        [
+          "photo",
+          "foto"
+        ]
+      ]
+    },
+    {
+      "say": "Poi si scrive. Massimo trenta parole per slide, una sola idea alla volta.",
+      "value": 30,
+      "on_word": "trenta"
+    },
+    {
+      "say": "Il motore trasforma il testo in slide, storie e video, sempre con lo stesso stile.",
+      "motion": {
+        "kind": "network",
+        "n": 18
+      },
+      "on_word": "slide"
+    },
+    {
+      "say": "E tu, di cosa parleresti senza mostrare il volto? Scrivilo nei commenti.",
+      "end": true,
+      "min": 4
+    }
+  ]
+}

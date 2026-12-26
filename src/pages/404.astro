@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { paths, rich, ui, url } from '../site';
+---
+<Base lang="it" title="404 | Segnale" description="404" alt={paths.home}>
+  <div class="wrap section">
+    <h1 set:html={rich(ui.it.notFound)} />
+    <p class="lead" style="margin:24px 0 32px" lang="en">{ui.en.notFound.replace(/[[\]]/g, '')}.</p>
+    <div class="btns"><a class="btn" href={url(paths.home.it)}>{ui.it.back}</a><a class="btn line" lang="en" href={url(paths.home.en)}>{ui.en.back}</a></div>
+  </div>
+</Base>

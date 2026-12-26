@@ -1,0 +1,54 @@
+{
+  "cover": {
+    "badge": "Method",
+    "title": "A page [without a face]",
+    "image": "../carousel/cover.jpg",
+    "image_position": "center 20%"
+  },
+  "scenes": [
+    {
+      "say": "There is no face behind this page. There is a method, and it works every day.",
+      "motion": {
+        "kind": "people",
+        "n": 9,
+        "every": 5
+      },
+      "on_word": "method"
+    },
+    {
+      "say": "It starts with a story. You check it against the original source. Then you find a photo with a free licence.",
+      "icons": [
+        [
+          "search",
+          "story"
+        ],
+        [
+          "check",
+          "check"
+        ],
+        [
+          "photo",
+          "photo"
+        ]
+      ]
+    },
+    {
+      "say": "Then you write. Thirty words per slide at most, one idea at a time.",
+      "value": 30,
+      "on_word": "thirty"
+    },
+    {
+      "say": "The engine turns the text into slides, stories and video, always in the same style.",
+      "motion": {
+        "kind": "network",
+        "n": 18
+      },
+      "on_word": "slides"
+    },
+    {
+      "say": "So what would you talk about, without showing your face? Tell me in the comments.",
+      "end": true,
+      "min": 4
+    }
+  ]
+}

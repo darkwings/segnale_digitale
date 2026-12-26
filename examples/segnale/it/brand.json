@@ -1,0 +1,15 @@
+{
+  "name": "Segnale",
+  "handle": "@segnale_digitale",
+  "lang": "it",
+  "mark": "../mark.svg",
+  "colors": {
+    "accent": "#FF5B1F",
+    "ink": "#0B0B0C",
+    "panel": "#16181D",
+    "paper": "#F5F2EC"
+  },
+  "tagline": "Ogni giorno il digitale [che conta]",
+  "end_cta": "Salva il post e segui @segnale_digitale",
+  "voice_rate": "+8%"
+}

@@ -1,0 +1,22 @@
+---
+// Real covers published by Segnale. Credits are printed on each one and detailed on the credits page.
+import { url, type Lang } from '../site';
+interface Props { lang: Lang; only?: string[] }
+const { lang, only } = Astro.props;
+const all = [
+  { id: 'asml', it: 'Copertina: Gli USA votano 331 a 0, ASML, gioiello d\'Europa, rischia la Cina. Foto della sede di ASML.', en: 'Cover in Italian: the US votes 331 to 0, ASML risks losing China. Photo of ASML headquarters.' },
+  { id: 'cloudflare', it: 'Copertina: Hacker con l\'AI, richieste d\'aiuto a Cloudflare +3.000% in tre settimane. Foto del muro di lampade lava.', en: 'Cover in Italian: hackers with AI, calls for help to Cloudflare up 3,000% in three weeks. Photo of the lava lamp wall.' },
+  { id: 'natale', it: 'Copertina: Natale 2026, spendiamo 17,3 miliardi, ma i regali calano. Grafica con luci.', en: 'Cover in Italian: Christmas 2026, 17.3 billion spent, but gifts are down. Graphic with lights.' },
+  { id: 'lavoro', it: 'Copertina: Se l\'AI prende il tuo lavoro, chi paga le tasse? Foto di robot in una fabbrica di auto.', en: 'Cover in Italian: if AI takes your job, who pays the taxes? Photo of robots in a car factory.' },
+];
+const covers = only ? all.filter((c) => only.includes(c.id)) : all;
+---
+<div class="covers">
+  {covers.map((c) => <img src={url(`/media/segnale/${c.id}.webp`)} width="648" height="810" alt={c[lang]} loading="lazy" />)}
+</div>
+
+<style>
+  .covers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 6px; }
+  .covers img { width: 100%; }
+  @media (max-width: 620px) { .covers { grid-template-columns: 1fr 1fr; } .covers img:only-child { grid-column: 1 / -1; } }
+</style>

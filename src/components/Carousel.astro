@@ -1,0 +1,66 @@
+---
+// A real carousel: swipe it, use the arrows, or tab to it and use the arrow keys.
+import { plain, url, type Lang } from '../site';
+import it from '../../examples/segnale/it/carousel/carousel.json';
+import en from '../../examples/segnale/en/carousel/carousel.json';
+import brandIt from '../../examples/segnale/it/brand.json';
+import brandEn from '../../examples/segnale/en/brand.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+type Slide = { type: string; title?: string; number?: string; body?: string; items?: string[] };
+const slides: Slide[] = (lang === 'it' ? it : en).slides;
+const brand = lang === 'it' ? brandIt : brandEn;
+const alt = (s: Slide) => plain([s.number, s.title, s.body, ...(s.items ?? []), s.type === 'end' ? `${brand.tagline}. ${brand.end_cta}` : ''].filter(Boolean).join('. ')).replace(/\*\*/g, '');
+const L = lang === 'it' ? { name: 'Carosello di esempio', prev: 'Slide precedente', next: 'Slide successiva' } : { name: 'Example carousel', prev: 'Previous slide', next: 'Next slide' };
+---
+<section class="car" aria-label={L.name}>
+  <div class="track" tabindex="0" role="group" aria-label={L.name}>
+    {slides.map((s, i) => (
+      <img src={url(`/media/${lang}/slide-0${i + 1}.webp`)} width="810" height="1013" alt={alt(s)} loading={i < 2 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+    ))}
+  </div>
+  <div class="bar">
+    <button type="button" data-dir="-1" aria-label={L.prev} disabled>←</button>
+    <div class="line"><i style={`width:${100 / slides.length}%`}></i></div>
+    <span class="count">1/{slides.length}</span>
+    <button type="button" data-dir="1" aria-label={L.next}>→</button>
+  </div>
+</section>
+
+<script>
+  for (const car of document.querySelectorAll<HTMLElement>('.car')) {
+    const track = car.querySelector<HTMLElement>('.track')!;
+    const [prev, next] = car.querySelectorAll('button');
+    const n = track.children.length;
+    const at = () => Math.round(track.scrollLeft / track.clientWidth);
+    const update = () => {
+      const i = at();
+      car.querySelector('.count')!.textContent = `${i + 1}/${n}`;
+      car.querySelector<HTMLElement>('.line i')!.style.width = `${(100 * (i + 1)) / n}%`;
+      prev.disabled = i === 0;
+      next.disabled = i === n - 1;
+    };
+    track.addEventListener('scroll', update, { passive: true });
+    const go = (d: number) => track.scrollTo({ left: (at() + d) * track.clientWidth });
+    for (const b of [prev, next]) b.addEventListener('click', () => go(Number(b.dataset.dir)));
+    track.addEventListener('keydown', (e) => {
+      const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (d) { e.preventDefault(); go(d); }
+    });
+  }
+</script>
+
+<style>
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 6px; outline-offset: 6px; box-shadow: 0 0 0 1px var(--line); }
+  .track::-webkit-scrollbar { display: none; }
+  .track img { flex: 0 0 100%; width: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .bar { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+  .line { flex: 1; height: 5px; border-radius: 9px; background: var(--line); }
+  .line i { display: block; height: 100%; border-radius: 9px; background: var(--signal); transition: width 0.25s; }
+  .count { font-weight: 500; font-size: 0.9375rem; color: var(--muted); min-width: 2.2em; text-align: right; font-variant-numeric: tabular-nums; }
+  button { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--line); background: none; color: var(--white); font: 700 1.2rem/1 var(--fb); cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--white); }
+  button:disabled { opacity: 0.35; cursor: default; }
+  @media (prefers-reduced-motion: no-preference) { .track { scroll-behavior: smooth; } }
+</style>

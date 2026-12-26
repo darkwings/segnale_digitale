@@ -1,0 +1,12 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { steps } from '../../site';
+import Step from '../../views/Step.astro';
+
+export async function getStaticPaths() {
+  return (await steps('it')).map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry } = Astro.props;
+---
+<Step lang="it" entry={entry} />

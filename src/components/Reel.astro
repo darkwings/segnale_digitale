@@ -1,0 +1,11 @@
+---
+import { url, type Lang } from '../site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<video controls playsinline preload="none" width="720" height="1280" poster={url(`/media/${lang}/reel-cover.webp`)} src={url(`/media/${lang}/reel.mp4`)}
+  aria-label={lang === 'it' ? 'Reel di esempio, con voce sintetica e sottotitoli' : 'Example reel, with synthetic voice and subtitles'}></video>
+
+<style>
+  video { width: 100%; max-width: 340px; aspect-ratio: 9 / 16; border-radius: 22px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+</style>
