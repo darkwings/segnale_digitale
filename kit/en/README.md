@@ -28,7 +28,9 @@ The fields of `carousel.json` and `reel.json` are explained in `SKILL.md`.
 
 `PEXELS_API_KEY` for Pexels, `WIKIMEDIA_TOKEN` for higher limits on Commons, `KIT_CONTACT` with your page's address. They are environment variables: do not write them in files.
 
-## Third-party parts
+## Licence
+
+The kit is released under the MIT licence (`LICENSE` file): you can use it, change it and earn from it, as long as you keep the copyright notice. Third-party parts have their own licence:
 
 - **Barlow Condensed** and **Inter**: SIL Open Font License, texts in `assets/fonts/`.
 - **Remotion** (video engine, downloaded on the first Reel): free for individuals and companies of up to 3 people, paid beyond that. https://www.remotion.dev/docs/license

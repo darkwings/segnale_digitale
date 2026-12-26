@@ -40,4 +40,4 @@ Imposta queste variabili durante la build:
 
 ## Diritti
 
-Autori e licenze delle foto sono nella pagina Crediti. Le copertine di Segnale contengono foto di terzi e non fanno parte del kit.
+La cartella `kit/` ha licenza MIT (`kit/common/LICENSE`, inclusa negli zip). Autori e licenze delle foto sono nella pagina Crediti. Le copertine di Segnale contengono foto di terzi e non fanno parte del kit.
