@@ -15,7 +15,7 @@ prompt: Voglio aprire una pagina Instagram faceless su [argomento], per [pubblic
 
 Prova a completare questa frase: *"Ogni giorno ti spiego ___, così puoi ___"*. Se ti servono due frasi, l'argomento è ancora troppo largo.
 
-Quella di Segnale è: una notizia al giorno sul digitale, spiegata in modo che si capisca in 30 secondi e valga la pena salvarla.
+Quella di Segnale è: lavoro, soldi e AI, spiegati in modo che si capiscano in 30 secondi e valga la pena salvarli. Il taglio è stretto: come l'AI cambia il lavoro e la finanza, tutorial pratici per usarla, modi concreti di guadagnare con Instagram, YouTube e gli altri social. Tutto il resto, anche se è una notizia vera, resta fuori.
 
 ## Dai un tema a ogni giorno
 
@@ -23,17 +23,19 @@ Il calendario evita la domanda che blocca quasi tutti: "e oggi cosa pubblico?". 
 
 | Giorno | Tema |
 | --- | --- |
-| Lunedì e giovedì | AI |
-| Martedì e venerdì | Finanza |
-| Mercoledì | Business |
-| Sabato | Storia di un fondatore, o Digitale |
-| Domenica | Digitale |
+| Lunedì | AI e lavoro |
+| Martedì | Finanza e AI |
+| Mercoledì | Business e opportunità |
+| Giovedì | Tutorial: l'AI per lavorare |
+| Venerdì | Finanza |
+| Sabato | Monetizzare i social |
+| Domenica | Un tutorial o una storia di chi ce l'ha fatta |
 
 Se arriva una notizia molto più forte, vince la notizia.
 
 Non c'è un riepilogo della settimana: anche la domenica esce un contenuto nuovo.
 
-Non tutte le notizie vere valgono un post. Scegli quelle con più ricaduta e più appeal per chi ti segue: per Segnale, che parla a chi è interessato a tech e finanza, sono le mosse di Big Tech e dei laboratori di AI, i mercati, i tassi, i risparmi, gli strumenti che cambiano il lavoro. Una causa su un videogioco per bambini o un piccolo attacco informatico possono essere notizie vere, ma restano lontane dal pubblico: lasciale perdere.
+Non tutte le notizie vere valgono un post. Tieni solo quelle che stanno dentro la tua linea e hanno ricaduta su chi ti segue. Per Segnale, "un videogioco multato" è una notizia vera ma fuori linea: non esce.
 
 ## Alterna le notizie a contenuti utili
 

@@ -30,7 +30,8 @@ If `brand.json` is missing, ask in one message: what the page is about and for w
 - Read `editorial-line.md` and `posts/log.md`: no repeats.
 - Search the news of the last 24-48 hours. If the person named a topic, use that one.
 - Pick the story the audience would save or send to a friend: a recognisable protagonist, a strong number, a concrete effect on the reader.
-- Go for the topics with the most impact and appeal for the audience in the editorial line. Drop stories that are true but niche or far from the page's themes (local legal news, minor security incidents).
+- Stay inside the editorial line: every post must be about the page's fixed topics and matter to its audience. Drop stories that are true but off the line or niche.
+- Tutorials don't need a news hook: pick a tool that helps the audience and check commands, prices and features in the official documentation.
 - No weekly recaps unless asked: every post brings something new.
 
 **Practical formats**, about twice a week in total, as a carousel or a Reel, if the editorial line includes them:

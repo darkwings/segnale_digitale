@@ -15,7 +15,7 @@ prompt: I want to start a faceless Instagram page about [topic], for [audience].
 
 Try to complete this sentence: *"Every day I explain ___, so you can ___"*. If you need two sentences, the subject is still too broad.
 
-Segnale's promise is one digital story a day, explained so that you get it in 30 seconds and want to save it.
+Segnale's promise is work, money and AI, explained so that you get it in 30 seconds and want to save it. The angle is narrow: how AI changes work and finance, practical tutorials on using it, concrete ways to earn with Instagram, YouTube and other social platforms. Everything else stays out, even when it is real news.
 
 ## Give each day a topic
 
@@ -23,17 +23,19 @@ A calendar removes the question that stops most people: "what do I post today?".
 
 | Day | Topic |
 | --- | --- |
-| Monday and Thursday | AI |
-| Tuesday and Friday | Finance |
-| Wednesday | Business |
-| Saturday | A founder's story, or Digital |
-| Sunday | Digital |
+| Monday | AI and work |
+| Tuesday | Finance and AI |
+| Wednesday | Business and opportunities |
+| Thursday | Tutorial: AI for work |
+| Friday | Finance |
+| Saturday | Making money on social media |
+| Sunday | A tutorial, or the story of someone who made it |
 
 If a much stronger story comes along, the story wins.
 
 There is no weekly recap: Sunday gets new content too.
 
-Not every true story deserves a post. Pick the ones with the most impact and appeal for your audience: for Segnale, which speaks to people into tech and finance, that means moves by Big Tech and AI labs, markets, interest rates, savings, tools that change how people work. A lawsuit about a children's game or a minor cyberattack may be real news, but it is far from the audience: skip it.
+Not every true story deserves a post. Keep only the ones that fit your editorial line and matter to your audience. For Segnale, "a video game gets fined" is real news but off the line: it does not go out.
 
 ## Alternate news with useful content
 
