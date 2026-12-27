@@ -33,6 +33,8 @@ Se arriva una notizia molto più forte, vince la notizia.
 
 Non c'è un riepilogo della settimana: anche la domenica esce un contenuto nuovo.
 
+Non tutte le notizie vere valgono un post. Scegli quelle con più ricaduta e più appeal per chi ti segue: per Segnale, che parla a chi è interessato a tech e finanza, sono le mosse di Big Tech e dei laboratori di AI, i mercati, i tassi, i risparmi, gli strumenti che cambiano il lavoro. Una causa su un videogioco per bambini o un piccolo attacco informatico possono essere notizie vere, ma restano lontane dal pubblico: lasciale perdere.
+
 ## Alterna le notizie a contenuti utili
 
 Circa due volte a settimana Segnale lascia da parte la notizia secca e pubblica uno di questi formati, come carosello o come reel:

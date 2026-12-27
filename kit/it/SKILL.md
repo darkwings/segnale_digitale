@@ -30,6 +30,7 @@ Se manca `brand.json`, chiedi in un solo messaggio: di cosa parla la pagina e a 
 - Leggi `linea-editoriale.md` e `posts/registro.md`: niente doppioni.
 - Cerca tra le notizie delle ultime 24-48 ore. Se la persona ha indicato un argomento, usa quello.
 - Scegli quella che il pubblico salverebbe o manderebbe a un amico: un protagonista riconoscibile, un numero forte, un effetto concreto su chi legge.
+- Punta sui temi con più ricaduta e più appeal per il pubblico della linea editoriale. Scarta le notizie vere ma di nicchia o lontane dai temi della pagina (cronaca legale locale, piccoli incidenti informatici).
 - Niente riepiloghi della settimana, salvo richiesta: ogni post porta un contenuto nuovo.
 
 **Formati pratici**, circa 2 volte a settimana in tutto, come carosello o come Reel, se la linea editoriale li prevede:

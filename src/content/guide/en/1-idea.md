@@ -33,6 +33,8 @@ If a much stronger story comes along, the story wins.
 
 There is no weekly recap: Sunday gets new content too.
 
+Not every true story deserves a post. Pick the ones with the most impact and appeal for your audience: for Segnale, which speaks to people into tech and finance, that means moves by Big Tech and AI labs, markets, interest rates, savings, tools that change how people work. A lawsuit about a children's game or a minor cyberattack may be real news, but it is far from the audience: skip it.
+
 ## Alternate news with useful content
 
 About twice a week Segnale sets the plain news story aside and publishes one of these formats, as a carousel or as a reel:
