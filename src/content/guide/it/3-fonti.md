@@ -34,6 +34,8 @@ Tra le notizie del giorno, vince quella che ha più di questi ingredienti:
 - **Risali all'originale.** L'articolo cita un comunicato? Apri il comunicato e prendi i numeri da lì.
 - **Fonte primaria introvabile?** Cerca almeno due testate indipendenti. Due articoli che citano la stessa agenzia valgono uno.
 - **È un'indiscrezione?** Scrivilo: "secondo fonti di...".
+- **Presenti uno strumento?** Controlla sul sito o nel repository ufficiale cosa fa, il comando di installazione e che sia ancora aggiornato.
+- **Presenti un'opportunità?** Servono fonti anche per il mercato e per le regole. Niente cifre di guadagno.
 - **Un dato non torna?** Lascialo fuori. Il post esce anche senza.
 
 L'AI può sbagliare un numero con molta sicurezza. Prima di pubblicare, apri tu il link e controlla le cifre che finiscono in copertina.

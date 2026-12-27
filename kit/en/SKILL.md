@@ -21,7 +21,7 @@ posts/YYYY-MM-DD-reel-topic/     reel.json, caption.txt, reel.mp4
 If `brand.json` is missing, ask in one message: what the page is about and for whom, its name and handle, an accent colour, a logo (optional), which topics on which days. Then:
 
 1. Copy `$KIT/brand.example.json` to `brand.json` and fill it in. The background is dark, so the accent must be light or vivid: the engine warns you when it is hard to read.
-2. Write `editorial-line.md`: the page's promise in one sentence, the audience, 3-4 fixed topics with a calendar, the tone of voice with one right and one wrong example. Get it approved.
+2. Write `editorial-line.md`: the page's promise in one sentence, the audience, 3-4 fixed topics with a calendar, one or two practical formats to alternate with news (step 1), the tone of voice with one right and one wrong example. Get it approved.
 3. Install what is missing: `python3 -m pip install -r $KIT/requirements.txt`, in a `.venv` virtual environment in the project folder. From then on, run the scripts with the Python in `.venv`. You also need Chrome (or `python3 -m playwright install chromium`) and, for Reels, Node.js and ffmpeg.
 4. Try the example: copy `$KIT/example/carousel` to `posts/test` and run the engine (step 5).
 
@@ -30,6 +30,14 @@ If `brand.json` is missing, ask in one message: what the page is about and for w
 - Read `editorial-line.md` and `posts/log.md`: no repeats.
 - Search the news of the last 24-48 hours. If the person named a topic, use that one.
 - Pick the story the audience would save or send to a friend: a recognisable protagonist, a strong number, a concrete effect on the reader.
+- No weekly recaps unless asked: every post brings something new.
+
+**Practical formats**, about twice a week in total, as a carousel or a Reel, if the editorial line includes them:
+
+- **Business opportunity**: starts from a story or a trend. What is changing, who can benefit, how to start. Verified data, never promises of earnings or investment advice.
+- **Tool to try** (a plugin, a skill, an app): what it does, who it helps, how to install it, one example of use. Copy the command and the features from the official documentation or repository. No abandoned tools. If the page has a connection with the maker, say so.
+
+Outline for the inner slides: what is changing or which problem it solves, who it helps, the steps to start (`list`), an example, the limits or risks, `why`.
 
 ## 2. Verify
 

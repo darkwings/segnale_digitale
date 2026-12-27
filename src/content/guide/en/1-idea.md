@@ -8,7 +8,7 @@ done:
   - You can say in one sentence what the page covers and who it helps.
   - You have 3 or 4 fixed topics, each with its own day.
   - You have written one example of the right tone and one of the wrong tone.
-prompt: I want to start a faceless Instagram page about [topic], for [audience]. Ask me what you need to know, then write the editorial line in editorial-line.md. One-sentence promise, 4 topics with a calendar, tone of voice with one right and one wrong example.
+prompt: I want to start a faceless Instagram page about [topic], for [audience]. Ask me what you need to know, then write the editorial line in editorial-line.md. One-sentence promise, 4 topics with a calendar, 2 practical formats to alternate with news, tone of voice with one right and one wrong example.
 ---
 
 ## Start with the promise
@@ -26,10 +26,21 @@ A calendar removes the question that stops most people: "what do I post today?".
 | Monday and Thursday | AI |
 | Tuesday and Friday | Finance |
 | Wednesday | Business |
-| Saturday | A founder's story |
-| Sunday | The week in brief |
+| Saturday | A founder's story, or Digital |
+| Sunday | Digital |
 
 If a much stronger story comes along, the story wins.
+
+There is no weekly recap: Sunday gets new content too.
+
+## Alternate news with useful content
+
+About twice a week Segnale sets the plain news story aside and publishes one of these formats, as a carousel or as a reel:
+
+- **A business opportunity**, usually on Wednesday. It starts from something new, such as a market opening up or a rule changing. It explains what is happening, who can benefit and how to start. It never promises earnings.
+- **A tool to try**, usually on Thursday. For Segnale it is a Claude Code plugin: what it does, who it helps, how to install it and one example of use.
+
+Choose your own two formats with the same question: what can readers do right after reading?
 
 ## Write the way you speak
 

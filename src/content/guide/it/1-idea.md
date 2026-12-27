@@ -8,7 +8,7 @@ done:
   - Sai dire in una frase di cosa parla la pagina e a chi serve.
   - Hai 3 o 4 temi fissi, ognuno con il suo giorno.
   - Hai scritto un esempio di tono giusto e uno sbagliato.
-prompt: Voglio aprire una pagina Instagram faceless su [argomento], per [pubblico]. Fammi le domande che ti servono, poi scrivi la linea editoriale in linea-editoriale.md. Promessa in una frase, 4 temi con il calendario, tono di voce con un esempio giusto e uno sbagliato.
+prompt: Voglio aprire una pagina Instagram faceless su [argomento], per [pubblico]. Fammi le domande che ti servono, poi scrivi la linea editoriale in linea-editoriale.md. Promessa in una frase, 4 temi con il calendario, 2 formati pratici da alternare alle notizie, tono di voce con un esempio giusto e uno sbagliato.
 ---
 
 ## Parti dalla promessa
@@ -26,10 +26,21 @@ Il calendario evita la domanda che blocca quasi tutti: "e oggi cosa pubblico?". 
 | Lunedì e giovedì | AI |
 | Martedì e venerdì | Finanza |
 | Mercoledì | Business |
-| Sabato | Storia di un fondatore |
-| Domenica | La settimana in breve |
+| Sabato | Storia di un fondatore, o Digitale |
+| Domenica | Digitale |
 
 Se arriva una notizia molto più forte, vince la notizia.
+
+Non c'è un riepilogo della settimana: anche la domenica esce un contenuto nuovo.
+
+## Alterna le notizie a contenuti utili
+
+Circa due volte a settimana Segnale lascia da parte la notizia secca e pubblica uno di questi formati, come carosello o come reel:
+
+- **Opportunità di business**, di solito il mercoledì. Parte da una novità, come un mercato che si apre o una regola che cambia. Spiega cosa succede, chi può approfittarne e come iniziare. Mai promesse di guadagno.
+- **Uno strumento da provare**, di solito il giovedì. Per Segnale è un plugin di Claude Code: cosa fa, a chi serve, come si installa e un esempio d'uso.
+
+Scegli i tuoi due formati con la stessa domanda: cosa può fare chi legge, subito dopo aver letto?
 
 ## Scrivi come parli
 

@@ -21,7 +21,7 @@ posts/AAAA-MM-GG-reel-argomento/     reel.json, caption.txt, reel.mp4
 Se manca `brand.json`, chiedi in un solo messaggio: di cosa parla la pagina e a chi, nome e handle, colore d'accento, logo (facoltativo), quali temi in quali giorni. Poi:
 
 1. Copia `$KIT/brand.example.json` in `brand.json` e compilalo. Lo sfondo è scuro, quindi l'accento deve essere chiaro o acceso: il motore avvisa se si legge male.
-2. Scrivi in `linea-editoriale.md` la promessa della pagina in una frase, il pubblico, 3-4 temi fissi con il calendario, il tono di voce con un esempio giusto e uno sbagliato. Fallo approvare.
+2. Scrivi in `linea-editoriale.md` la promessa della pagina in una frase, il pubblico, 3-4 temi fissi con il calendario, uno o due formati pratici da alternare alle notizie (punto 1), il tono di voce con un esempio giusto e uno sbagliato. Fallo approvare.
 3. Installa ciò che manca: `python3 -m pip install -r $KIT/requirements.txt`, in un ambiente virtuale `.venv` nella cartella del progetto. Da lì in poi esegui gli script con il Python di `.venv`. Servono anche Chrome (oppure `python3 -m playwright install chromium`) e, per i Reel, Node.js e ffmpeg.
 4. Prova con l'esempio: copia `$KIT/example/carousel` in `posts/prova` e lancia il motore (punto 5).
 
@@ -30,6 +30,14 @@ Se manca `brand.json`, chiedi in un solo messaggio: di cosa parla la pagina e a 
 - Leggi `linea-editoriale.md` e `posts/registro.md`: niente doppioni.
 - Cerca tra le notizie delle ultime 24-48 ore. Se la persona ha indicato un argomento, usa quello.
 - Scegli quella che il pubblico salverebbe o manderebbe a un amico: un protagonista riconoscibile, un numero forte, un effetto concreto su chi legge.
+- Niente riepiloghi della settimana, salvo richiesta: ogni post porta un contenuto nuovo.
+
+**Formati pratici**, circa 2 volte a settimana in tutto, come carosello o come Reel, se la linea editoriale li prevede:
+
+- **Opportunità di business**: parte da una notizia o da una tendenza. Cosa sta cambiando, chi può approfittarne, come iniziare. Dati verificati, mai promesse di guadagno né consigli di investimento.
+- **Strumento da provare** (un plugin, una skill, un'app): cosa fa, a chi serve, come si installa, un esempio d'uso. Comando e funzioni si copiano dalla documentazione o dal repository ufficiale. Niente strumenti abbandonati. Se la pagina ha un legame con chi lo produce, dillo.
+
+Schema per le slide interne: cosa cambia o quale problema risolve, a chi serve, i passi per iniziare (`list`), un esempio, i limiti o i rischi, `why`.
 
 ## 2. Verifica
 
