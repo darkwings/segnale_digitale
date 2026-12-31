@@ -29,7 +29,9 @@ videos.pexels.com
 speech.platform.bing.com
 ```
 
-Segnale's task starts at 7:12. By the time the coffee is ready, the post is waiting to be reread.
+Segnale's task starts at 7:12 and prepares a carousel and a reel on two different topics. By the time the coffee is ready, they are waiting to be reread.
+
+Mind the voice: VoiceStudio lives on your computer, so a cloud task cannot reach it and uses the backup voice. To get your own, generate the reel on your computer with the app open.
 
 ## Before you press Publish
 

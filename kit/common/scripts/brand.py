@@ -14,6 +14,7 @@ LABELS = {
            "vote": "Vote above. The full story is in today's post on {handle}", "read": "Read the post"},
 }
 DEFAULTS = {"lang": "it", "voice": "en-US-AvaMultilingualNeural", "voice_rate": "+8%", "mark": "",
+            "voicestudio_voice": "", "voicestudio_model": "tts-1", "say": {},   # tts-1: the engine chosen in the app
             "colors": {"accent": "#3DDC97", "ink": "#0B0B0C", "panel": "#16181D", "paper": "#F5F2EC"}}
 
 

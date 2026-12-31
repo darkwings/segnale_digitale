@@ -11,6 +11,8 @@
   "mark": "",
   "tagline": "Una promessa in [sei parole], non di più",
   "end_cta": "Salva il post e segui @latuapagina",
+  "voicestudio_voice": "",
   "voice": "en-US-AvaMultilingualNeural",
-  "voice_rate": "+8%"
+  "voice_rate": "+8%",
+  "say": {}
 }

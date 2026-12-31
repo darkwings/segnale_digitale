@@ -18,7 +18,7 @@ const c = {
     steps: 'Otto passi, [in ordine]', stepsLead: 'Ogni passo finisce con una lista di controllo e una richiesta da copiare in Claude.',
     brand: 'Cambia un file, [cambia tutto]', brandLead: 'Queste tre copertine nascono dallo stesso testo. Cambiano solo il file del marchio e il colore dell\'immagine. Gli ultimi due marchi sono inventati.',
     reel: 'Il reel si fa [da un testo]', reelLead: 'Scrivi le frasi e il motore aggiunge voce, sottotitoli in sincrono e disegni animati. Questo esempio è uscito dal kit così com\'è.', reelLink: 'Come si fa un reel',
-    real: 'Lo usiamo [ogni giorno]', realLead: 'Segnale pubblica ogni giorno notizie su AI, finanza, business e digitale. Queste sono alcune delle sue copertine.', realLink: 'Guarda Segnale su Instagram',
+    real: 'Lo usiamo [ogni giorno]', realLead: 'Segnale spiega ogni giorno come l\'AI cambia lavoro e soldi, e come usarla a proprio vantaggio. Queste sono alcune delle sue copertine.', realLink: 'Guarda Segnale su Instagram',
     kit: 'Il kit [è tuo]', kitLead: 'La skill per Claude, il motore per slide, storie e reel, i caratteri e un esempio completo. Funziona anche senza Claude, da riga di comando.', kitMore: 'Cosa contiene',
   },
   en: {
@@ -30,7 +30,7 @@ const c = {
     steps: 'Eight steps, [in order]', stepsLead: 'Each step ends with a checklist and a request you can copy into Claude.',
     brand: 'Change one file, [change everything]', brandLead: 'These three covers come from the same text. Only the brand file and the picture\'s colour change. The last two brands are made up.',
     reel: 'A reel starts [from text]', reelLead: 'You write the sentences, and the engine adds the voice, subtitles in sync and animated drawings. This example came straight out of the kit.', reelLink: 'How to make a reel',
-    real: 'We use it [every day]', realLead: 'Segnale publishes daily news in Italian about AI, finance, business and digital life. These are some of its covers.', realLink: 'See Segnale on Instagram',
+    real: 'We use it [every day]', realLead: 'Every day, in Italian, Segnale explains how AI is changing work and money, and how to use it to your advantage. These are some of its covers.', realLink: 'See Segnale on Instagram',
     kit: 'The kit [is yours]', kitLead: 'The skill for Claude, the engine for slides, stories and reels, the typefaces and a complete example. It also works without Claude, from the command line.', kitMore: 'What\'s inside',
   },
 }[lang];
@@ -95,7 +95,7 @@ const step = (n: number) => url(`${paths.guide[lang]}${list[n - 1].data.slug}/`)
     <div class="wrap">
       <h2 set:html={rich(c.real)} />
       <p class="lead">{c.realLead} <a href={INSTAGRAM}>{c.realLink}</a></p>
-      <div class="real"><Covers lang={lang} /></div>
+      <div class="real"><Covers lang={lang} only={['lavoro', 'banche', 'negozi', 'skill']} /></div>
     </div>
   </section>
 

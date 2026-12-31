@@ -29,11 +29,14 @@ Among the day's stories, the winner is the one with more of these ingredients:
 2. A strong number.
 3. A concrete effect on the reader: work, money, daily life.
 
+First of all, though, it must fit the editorial line you chose in step 1.
+
 ## How to verify
 
 - **Go back to the original.** The article quotes a press release? Open the release and take the numbers from there.
 - **Can't find the primary source?** Look for at least two independent outlets. Two articles quoting the same agency count as one.
 - **Is it a rumour?** Say so: "according to sources at...".
+- **Making a tutorial?** Go through the steps on the official page, open in your browser: menus and button names change often.
 - **Presenting a tool?** Check its official site or repository for what it does, the install command and whether it is still maintained.
 - **Presenting an opportunity?** The market and the rules need sources too. No earnings figures.
 - **A figure doesn't add up?** Leave it out. The post works without it.

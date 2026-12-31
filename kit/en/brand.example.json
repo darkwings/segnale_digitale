@@ -11,6 +11,8 @@
   "mark": "",
   "tagline": "One promise in [six words], no more",
   "end_cta": "Save this post and follow @yourpage",
+  "voicestudio_voice": "",
   "voice": "en-US-AvaMultilingualNeural",
-  "voice_rate": "+4%"
+  "voice_rate": "+4%",
+  "say": {}
 }

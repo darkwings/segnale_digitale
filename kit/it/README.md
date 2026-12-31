@@ -24,6 +24,16 @@ Apri Claude Code in quella cartella e scrivi: *"Imposta la mia pagina faceless"*
 
 I campi di `carousel.json` e `reel.json` sono spiegati in `SKILL.md`.
 
+## La voce dei Reel
+
+Installa VoiceStudio (https://github.com/debpalash/VoiceStudio), crea una voce e scrivine il nome in `voicestudio_voice`, dentro `brand.json`. Tieni l'app aperta quando generi un Reel. Serve anche un modello di riconoscimento vocale (Whisper) installato nell'app: da lì arrivano i tempi dei sottotitoli.
+
+Con il campo vuoto, o ad app chiusa, il kit usa edge-tts con la voce indicata in `voice`. Il motore scrive sempre quale voce ha usato.
+
+- `say`: parole che la voce sbaglia, per esempio `{"plugin": "plàghin"}`. Una parola resta una parola, senza spazi.
+- `voicestudio_model`: il modello da usare. Se manca, vale quello scelto nell'app.
+- `VOICESTUDIO_URL` e `VOICESTUDIO_API_KEY`: variabili d'ambiente, solo se l'app sta a un altro indirizzo o chiede una chiave.
+
 ## Chiavi (facoltative)
 
 `PEXELS_API_KEY` per Pexels, `WIKIMEDIA_TOKEN` per limiti più alti su Commons, `KIT_CONTACT` con l'indirizzo della tua pagina. Sono variabili d'ambiente: non scriverle nei file.
@@ -34,4 +44,5 @@ Il kit è distribuito con licenza MIT (file `LICENSE`): puoi usarlo, modificarlo
 
 - **Barlow Condensed** e **Inter**: SIL Open Font License, testi in `assets/fonts/`.
 - **Remotion** (motore video, scaricato al primo Reel): gratis per singoli e aziende fino a 3 persone, a pagamento oltre. https://www.remotion.dev/docs/license
-- **edge-tts** (voce): progetto non ufficiale che usa le voci di Microsoft Edge. Microsoft non documenta i diritti d'uso commerciale: se la pagina è un'attività, valuta un servizio vocale con licenza o la tua voce.
+- **VoiceStudio** (voce, facoltativa, da installare a parte): app AGPL-3.0. I modelli vocali hanno licenze proprie e quello predefinito, OmniVoice, non è per uso commerciale. https://github.com/debpalash/VoiceStudio
+- **edge-tts** (voce di riserva): progetto non ufficiale che usa le voci di Microsoft Edge. Microsoft non documenta i diritti d'uso commerciale.

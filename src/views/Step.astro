@@ -36,7 +36,7 @@ const slide = { 1: '02', 3: '04', 8: '07' }[d.step];
           {slide && <img {...img(`slide-${slide}.webp`, 810, 1013, it ? 'Slide di esempio' : 'Example slide')} />}
           {d.step === 2 && <div class="pair"><img {...img('slide-01.webp', 810, 1013, it ? 'Copertina con il marchio Segnale, arancio' : 'Cover with the Segnale brand, orange')} /><img {...img('brand-green.webp', 540, 675, it ? 'La stessa copertina con un marchio verde' : 'The same cover with a green brand')} /></div>}
           {d.step === 4 && <Covers lang={lang} only={['asml']} />}
-          {d.step === 5 && <Carousel lang={lang} />}
+          {d.step === 5 && <><Carousel lang={lang} /><img class="more" {...{ src: url('/media/segnale/tutorial.webp'), width: 648, height: 810, loading: 'lazy' }} alt={it ? 'Slide di un tutorial di Segnale: la cartella .claude/skills mostrata con un\'immagine' : 'Slide from a Segnale tutorial in Italian: the .claude/skills folder shown as an image'} /></>}
           {d.step === 6 && <div class="pair"><img {...img('story-1.webp', 540, 960, it ? 'Storia con la notizia e lo spazio per il link' : 'Story with the news and room for the link')} /><img {...img('story-2.webp', 540, 960, it ? 'Storia con la domanda e lo spazio per il sondaggio' : 'Story with the question and room for the poll')} /></div>}
           {d.step === 7 && <Reel lang={lang} />}
         </div>
@@ -72,6 +72,8 @@ const slide = { 1: '02', 3: '04', 8: '07' }[d.step];
   header .lead { margin-top: 24px; }
   .cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); margin-top: clamp(40px, 6vw, 72px); }
   .fig { position: sticky; top: 28px; }
+  .fig:has(.more) { position: static; } /* two tall pictures: they scroll with the text */
+  .more { margin-top: 28px; }
   .fig > img, .fig :global(.covers img) { width: 100%; box-shadow: 0 0 0 1px var(--line); }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .pair img { width: 100%; }

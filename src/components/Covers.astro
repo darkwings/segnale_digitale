@@ -5,9 +5,10 @@ interface Props { lang: Lang; only?: string[] }
 const { lang, only } = Astro.props;
 const all = [
   { id: 'asml', it: 'Copertina: Gli USA votano 331 a 0, ASML, gioiello d\'Europa, rischia la Cina. Foto della sede di ASML.', en: 'Cover in Italian: the US votes 331 to 0, ASML risks losing China. Photo of ASML headquarters.' },
-  { id: 'cloudflare', it: 'Copertina: Hacker con l\'AI, richieste d\'aiuto a Cloudflare +3.000% in tre settimane. Foto del muro di lampade lava.', en: 'Cover in Italian: hackers with AI, calls for help to Cloudflare up 3,000% in three weeks. Photo of the lava lamp wall.' },
-  { id: 'natale', it: 'Copertina: Natale 2026, spendiamo 17,3 miliardi, ma i regali calano. Grafica con luci.', en: 'Cover in Italian: Christmas 2026, 17.3 billion spent, but gifts are down. Graphic with lights.' },
   { id: 'lavoro', it: 'Copertina: Se l\'AI prende il tuo lavoro, chi paga le tasse? Foto di robot in una fabbrica di auto.', en: 'Cover in Italian: if AI takes your job, who pays the taxes? Photo of robots in a car factory.' },
+  { id: 'banche', it: 'Copertina: Le prime banche lasciano pagare e investire all\'AI. Grafica di un telefono con un pagamento da confermare.', en: 'Cover in Italian: the first banks let AI pay and invest. Graphic of a phone with a payment to confirm.' },
+  { id: 'negozi', it: 'Copertina: ChatGPT consiglia 1 negozio su 100, qui c\'è un lavoro. Grafica di una mappa.', en: 'Cover in Italian: ChatGPT recommends 1 shop in 100, there is a job here. Graphic of a map.' },
+  { id: 'skill', it: 'Copertina: Spiega il tuo lavoro a Claude una volta sola. Grafica di una skill per il report settimanale.', en: 'Cover in Italian: explain your work to Claude just once. Graphic of a skill for the weekly report.' },
 ];
 const covers = only ? all.filter((c) => only.includes(c.id)) : all;
 ---

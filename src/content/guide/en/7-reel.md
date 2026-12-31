@@ -14,10 +14,12 @@ prompt: Prepare a reel on a different topic from today's carousel. 5 scenes, 25-
 ## The recipe
 
 - **25-35 seconds**, 5 or 6 scenes.
-- **A hook** in the first sentence: a number, a surprise, a question.
+- **A hook** in the first sentence: a number, a surprise, a question. It must be true, and the video must deliver on it.
 - **12-20 words per scene**, written to be spoken. Spell numbers out.
 - **A question** at the end, to continue in the comments.
 - **A different topic** from that day's carousel.
+
+A tutorial needs more time: Segnale's run from 40 to 60 seconds.
 
 ## What people see
 
@@ -26,12 +28,30 @@ The only words in the video are the subtitles, and the title appears only on the
 - **Photos with depth**, when the story has a recognisable protagonist.
 - **Animated drawings**, for data, surveys and explanations. No photo to find and no licence to check.
 - **Stock clips**, calm and at least as long as the scene.
+- **Real screens**, in tutorials: public official pages, never the data of an account.
+
+Change the images from one reel to the next, starting with the first: if the opening is the same, it looks like a video people have already seen.
 
 Segnale's first subtitles changed too fast. Now a whole phrase stays still and only the word being spoken changes colour. You can follow it with the sound off.
 
 ## The voice
 
-The kit uses a free synthetic voice through [edge-tts](https://github.com/rany2/edge-tts), an unofficial project. Microsoft does not document the rights for commercial use. If your page becomes a business, move to a licensed voice service or record your own voice: faceless doesn't have to mean voiceless.
+For Segnale we use [VoiceStudio](https://github.com/debpalash/VoiceStudio), a free, open source app that runs on your own computer. You create a voice, even from a recording of your own, and use it in every reel, so followers learn to recognise it. Only clone your own voice, or one you have permission to use.
+
+In the kit, write the name of the voice in `brand.json` and keep the app open:
+
+```json
+{
+  "voicestudio_voice": "My voice",
+  "say": { "Nvidia": "en-viddia" }
+}
+```
+
+In `say` you list the words the voice gets wrong and how to say them. Subtitles keep the correct spelling.
+
+If the field is empty or the app is closed, the kit uses a backup voice through [edge-tts](https://github.com/rany2/edge-tts), with nothing else to install. It is the voice in the example you see here.
+
+**Want to earn from the page? Check the licence of the voice model.** You can use the app for business, but OmniVoice, its default model, is not for commercial use, even when the voice is yours. You can choose another one in the app. For edge-tts, an unofficial project, Microsoft does not document commercial rights either.
 
 ## The AI label is required
 

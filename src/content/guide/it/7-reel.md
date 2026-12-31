@@ -14,10 +14,12 @@ prompt: Prepara un reel su un argomento diverso dal carosello di oggi. 5 scene, 
 ## La ricetta
 
 - **25-35 secondi**, 5 o 6 scene.
-- **Gancio** nella prima frase: un numero, una sorpresa, una domanda.
+- **Gancio** nella prima frase: un numero, una sorpresa, una domanda. Deve essere vero, e il video deve mantenerlo.
 - **12-20 parole per scena**, scritte per essere dette. I numeri vanno in lettere.
 - **Una domanda** alla fine, da continuare nei commenti.
 - **Un argomento diverso** dal carosello dello stesso giorno.
+
+Un tutorial ha bisogno di più tempo: quelli di Segnale durano dai 40 ai 60 secondi.
 
 ## Cosa si vede
 
@@ -26,12 +28,30 @@ Le uniche parole nel video sono i sottotitoli, il titolo sta solo sulla copertin
 - **Foto con profondità**, se la notizia ha un protagonista riconoscibile.
 - **Disegni animati**, per dati, sondaggi e spiegazioni. Nessuna foto da cercare e nessuna licenza da controllare.
 - **Clip di repertorio**, calme e lunghe almeno quanto la scena.
+- **Schermate vere**, nei tutorial: pagine ufficiali pubbliche, mai i dati di un account.
+
+Cambia le immagini da un reel all'altro, a partire dalla prima: se l'apertura è uguale, sembra un video già visto.
 
 I primi sottotitoli di Segnale cambiavano troppo in fretta. Ora una frase intera resta ferma e si colora solo la parola che la voce sta dicendo. Si segue bene anche senza audio.
 
 ## La voce
 
-Il kit usa una voce sintetica gratuita attraverso [edge-tts](https://github.com/rany2/edge-tts), un progetto non ufficiale. Microsoft non documenta i diritti per l'uso commerciale. Se la pagina diventa un'attività, passa a un servizio vocale con licenza o registra la tua voce: faceless non vuol dire per forza senza voce.
+Per Segnale usiamo [VoiceStudio](https://github.com/debpalash/VoiceStudio), un'app gratuita e open source che gira sul tuo computer. Crei una voce, anche partendo dalla tua registrata, e la usi in ogni reel: chi segue la pagina impara a riconoscerla. Clona solo la tua voce, o quella di chi ti ha dato il permesso.
+
+Nel kit basta scrivere il nome della voce in `brand.json` e tenere l'app aperta:
+
+```json
+{
+  "voicestudio_voice": "La mia voce",
+  "say": { "plugin": "plàghin" }
+}
+```
+
+In `say` metti le parole che la voce sbaglia e come vanno dette. I sottotitoli restano scritti giusti.
+
+Se il campo è vuoto o l'app è chiusa, il kit usa una voce di riserva con [edge-tts](https://github.com/rany2/edge-tts), senza installare altro. È la voce dell'esempio che vedi qui.
+
+**Vuoi guadagnare con la pagina? Controlla la licenza del modello vocale.** L'app si può usare anche per lavoro, ma OmniVoice, il suo modello predefinito, non è per uso commerciale, nemmeno se la voce è la tua. Nell'app puoi sceglierne un altro. Anche per edge-tts, che è un progetto non ufficiale, Microsoft non documenta i diritti commerciali.
 
 ## L'etichetta AI è obbligatoria
 

@@ -29,7 +29,9 @@ videos.pexels.com
 speech.platform.bing.com
 ```
 
-Segnale parte alle 7:12. Quando arriva il caffè, il post è pronto da rileggere.
+Segnale parte alle 7:12 e prepara un carosello e un reel su due argomenti diversi. Quando arriva il caffè, sono pronti da rileggere.
+
+Attenzione alla voce: VoiceStudio sta sul tuo computer, quindi un'attività nel cloud non la raggiunge e usa quella di riserva. Per avere la tua, genera il reel dal computer con l'app aperta.
 
 ## Prima di premere Pubblica
 

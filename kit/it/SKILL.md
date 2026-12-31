@@ -18,7 +18,7 @@ posts/AAAA-MM-GG-reel-argomento/     reel.json, caption.txt, reel.mp4
 
 ## 0. Prima volta
 
-Se manca `brand.json`, chiedi in un solo messaggio: di cosa parla la pagina e a chi, nome e handle, colore d'accento, logo (facoltativo), quali temi in quali giorni. Poi:
+Se manca `brand.json`, chiedi in un solo messaggio: di cosa parla la pagina e a chi, nome e handle, colore d'accento, voce dei Reel (il nome di una voce di VoiceStudio, oppure quella di riserva), logo (facoltativo), quali temi in quali giorni. Poi:
 
 1. Copia `$KIT/brand.example.json` in `brand.json` e compilalo. Lo sfondo è scuro, quindi l'accento deve essere chiaro o acceso: il motore avvisa se si legge male.
 2. Scrivi in `linea-editoriale.md` la promessa della pagina in una frase, il pubblico, 3-4 temi fissi con il calendario, uno o due formati pratici da alternare alle notizie (punto 1), il tono di voce con un esempio giusto e uno sbagliato. Fallo approvare.
@@ -31,7 +31,7 @@ Se manca `brand.json`, chiedi in un solo messaggio: di cosa parla la pagina e a 
 - Cerca tra le notizie delle ultime 24-48 ore. Se la persona ha indicato un argomento, usa quello.
 - Scegli quella che il pubblico salverebbe o manderebbe a un amico: un protagonista riconoscibile, un numero forte, un effetto concreto su chi legge.
 - Resta dentro la linea editoriale: ogni post deve parlare dei temi fissi della pagina e avere ricaduta sul suo pubblico. Scarta le notizie vere ma fuori linea o di nicchia.
-- I tutorial non hanno bisogno di una notizia del giorno: scegli uno strumento utile al pubblico e verifica comandi, prezzi e funzioni sulla documentazione ufficiale.
+- I tutorial non hanno bisogno di una notizia del giorno: scegli uno strumento utile al pubblico e verifica comandi, prezzi e funzioni sulla documentazione ufficiale. Rifai i passi sulla pagina aggiornata: menu e pulsanti cambiano spesso.
 - Un tutorial fatto di sole parole non serve: metti almeno 3 slide `visual` con un'immagine che mostra il passo (schermata di una pagina ufficiale pubblica, oppure una schermata ricostruita di cartelle, file, chat o terminale, con "schermata ricostruita" nella fonte). Se ci sono strade diverse per fare la stessa cosa (per esempio da un'app o da riga di comando), tienile separate.
 - Niente riepiloghi della settimana, salvo richiesta: ogni post porta un contenuto nuovo.
 
@@ -105,7 +105,7 @@ Sistema ogni `WARNING` e rigenera. Poi **apri `slides/preview.png` e le due stor
 
 ## 6. Reel (se richiesto)
 
-Un argomento diverso dal carosello dello stesso giorno. 25-35 secondi, 5-6 scene, gancio nella prima frase, domanda alla fine. Nel video solo immagini e sottotitoli: il titolo sta sulla copertina.
+Un argomento diverso dal carosello dello stesso giorno. 25-35 secondi (un tutorial può arrivare a 60), 5-6 scene, gancio vero nella prima frase, domanda alla fine. Non ripetere le immagini dei Reel recenti, soprattutto in apertura. Nel video solo immagini e sottotitoli: il titolo sta sulla copertina.
 
 `reel.json` ha `cover` (`badge`, `title`, `image`, `image_position`) e `scenes`. Ogni scena ha `say`, la frase detta dalla voce (12-20 parole, numeri in lettere), e **uno** di questi contenuti:
 
@@ -123,7 +123,7 @@ python3 $KIT/scripts/reel.py posts/<cartella> --stills 1,6,12   # controlla i fo
 python3 $KIT/scripts/reel.py posts/<cartella>                    # video completo, qualche minuto
 ```
 
-Se la voce sbaglia una parola, aggiungi una regola in `SAY`, dentro `scripts/voice.py`.
+**Voce.** Con `voicestudio_voice` in `brand.json` parla VoiceStudio, che deve essere aperto su questo computer. Se è chiuso il motore avvisa e usa la voce di riserva (edge-tts): dillo alla persona, che può aprire l'app e rigenerare. Se il motore segnala una frase letta male, riascoltala. Se la voce sbaglia una parola, riformula la frase oppure aggiungi la parola in `say`, dentro `brand.json`. Clona solo la voce della persona o di chi ha dato il permesso. Se la pagina guadagna, ricorda che il modello predefinito di VoiceStudio non è per uso commerciale.
 
 ## 7. Consegna
 

@@ -29,11 +29,14 @@ Tra le notizie del giorno, vince quella che ha più di questi ingredienti:
 2. Un numero forte.
 3. Un effetto concreto su chi legge: lavoro, soldi, vita di tutti i giorni.
 
+Prima di tutto, però, deve stare dentro la linea che hai scelto al passo 1.
+
 ## Come verificare
 
 - **Risali all'originale.** L'articolo cita un comunicato? Apri il comunicato e prendi i numeri da lì.
 - **Fonte primaria introvabile?** Cerca almeno due testate indipendenti. Due articoli che citano la stessa agenzia valgono uno.
 - **È un'indiscrezione?** Scrivilo: "secondo fonti di...".
+- **Fai un tutorial?** Rifai i passi sulla pagina ufficiale aperta nel browser: menu e nomi dei pulsanti cambiano spesso.
 - **Presenti uno strumento?** Controlla sul sito o nel repository ufficiale cosa fa, il comando di installazione e che sia ancora aggiornato.
 - **Presenti un'opportunità?** Servono fonti anche per il mercato e per le regole. Niente cifre di guadagno.
 - **Un dato non torna?** Lascialo fuori. Il post esce anche senza.

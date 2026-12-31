@@ -24,6 +24,16 @@ Open Claude Code in that folder and type: *"Set up my faceless page"*.
 
 The fields of `carousel.json` and `reel.json` are explained in `SKILL.md`.
 
+## The voice of your Reels
+
+Install VoiceStudio (https://github.com/debpalash/VoiceStudio), create a voice and write its name in `voicestudio_voice`, in `brand.json`. Keep the app open when you generate a Reel. You also need a speech recognition model (Whisper) installed in the app: subtitle timing comes from it.
+
+With an empty field, or with the app closed, the kit uses edge-tts with the voice named in `voice`. The engine always prints which voice it used.
+
+- `say`: words the voice gets wrong, for example `{"Nvidia": "en-viddia"}`. One word stays one word, without spaces.
+- `voicestudio_model`: the model to use. Without it, the one selected in the app.
+- `VOICESTUDIO_URL` and `VOICESTUDIO_API_KEY`: environment variables, only if the app is at another address or asks for a key.
+
 ## Keys (optional)
 
 `PEXELS_API_KEY` for Pexels, `WIKIMEDIA_TOKEN` for higher limits on Commons, `KIT_CONTACT` with your page's address. They are environment variables: do not write them in files.
@@ -34,4 +44,5 @@ The kit is released under the MIT licence (`LICENSE` file): you can use it, chan
 
 - **Barlow Condensed** and **Inter**: SIL Open Font License, texts in `assets/fonts/`.
 - **Remotion** (video engine, downloaded on the first Reel): free for individuals and companies of up to 3 people, paid beyond that. https://www.remotion.dev/docs/license
-- **edge-tts** (voice): an unofficial project that uses the Microsoft Edge voices. Microsoft does not document commercial rights: if your page is a business, consider a licensed voice service or your own voice.
+- **VoiceStudio** (voice, optional, installed separately): AGPL-3.0 app. Voice models have their own licences, and the default one, OmniVoice, is not for commercial use. https://github.com/debpalash/VoiceStudio
+- **edge-tts** (backup voice): an unofficial project that uses the Microsoft Edge voices. Microsoft does not document commercial rights.

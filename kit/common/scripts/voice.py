@@ -1,23 +1,142 @@
-"""Narration: one line per scene, read by a synthetic voice, with the start and end of every word."""
-import asyncio, os, re, subprocess
+"""Narration: one line per scene, read by a synthetic voice, with the start and end of every word.
+
+Two voices: VoiceStudio, a free app that runs on your own computer, when brand.json names one of its voices
+(voicestudio_voice); edge-tts otherwise, or when VoiceStudio is not running.
+"""
+import array, asyncio, difflib, json, os, re, subprocess, unicodedata, urllib.error, urllib.request, uuid
 from pathlib import Path
 
 PAD = 0.45        # silence after each scene
-GAP = 0.18        # what is left of a long pause inside a line
+GAP = 0.14        # added where a long pause inside a line is cut
+VOICESTUDIO = os.environ.get("VOICESTUDIO_URL", "http://127.0.0.1:3900").rstrip("/")
 
 # How to say a word that the voice gets wrong. Only the audio changes: subtitles keep the original spelling.
-# Each word must stay one word (no spaces), so that word n of the audio is word n of the subtitles.
+# Add your own in brand.json, e.g. "say": {"plugin": "plàghin"}. Each word must stay one word (no spaces),
+# so that word n of the audio is word n of the subtitles.
 SAY = {"it": [(r"^(.*')?AI([^\w]*)$", r"\1ei-ai\2"), (r"^OpenAI([^\w]*)$", r"open-ei-ai\1")], "en": []}
 
 
-def spoken(text, lang):
+def spoken(text, brand):
+    own = {k.lower(): v for k, v in brand["say"].items()}
+    if bad := [k for k, v in own.items() if " " in v.strip()]:
+        raise SystemExit(f"brand.json: in \"say\", {', '.join(bad)} must be replaced by one word, without spaces")
     out = []
     for word in text.split():
-        for pattern, repl in SAY[lang]:
+        for pattern, repl in SAY[brand["lang"]]:
             word = re.sub(pattern, repl, word)
+        # [elision'][word][punctuation]: only the word changes
+        if (m := re.match(r"^(\W*(?:\w+['’])?)(\w+)(\W*)$", word)) and m[2].lower() in own:
+            new = own[m[2].lower()]
+            word = m[1] + (new[0].upper() + new[1:] if m[2][0].isupper() else new) + m[3]
         out.append(word)
     return " ".join(out)
 
+
+# ---------- VoiceStudio (https://github.com/debpalash/VoiceStudio), through its local OpenAI-compatible API ----------
+
+def studio(path, body=None, kind="application/json"):
+    """One call to the app. Raises OSError when it is not running, SystemExit with its own message when it refuses."""
+    headers = {"Content-Type": kind} if body else {}
+    if key := os.environ.get("VOICESTUDIO_API_KEY"):
+        headers["Authorization"] = f"Bearer {key}"
+    # it is on this computer: never through a proxy
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(urllib.request.Request(VOICESTUDIO + path, body, headers), timeout=600 if body else 5) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"VoiceStudio refused {path} ({e.code}): {e.read().decode(errors='replace')[:600]}")
+
+
+def studio_running():
+    try:
+        studio("/v1/audio/voices")
+        return True
+    except OSError:
+        return False
+
+
+def transcribe(wav, lang):
+    """[start, end, word] as VoiceStudio's own speech recognition hears the line."""
+    edge = uuid.uuid4().hex
+    fields = {"model": "whisper-1", "language": lang, "response_format": "verbose_json", "timestamp_granularities[]": "word"}
+    body = b"".join(f'--{edge}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items())
+    body += f'--{edge}\r\nContent-Disposition: form-data; name="file"; filename="line.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()
+    body += Path(wav).read_bytes() + f"\r\n--{edge}--\r\n".encode()
+    heard = json.loads(studio("/v1/audio/transcriptions", body, f"multipart/form-data; boundary={edge}"))
+    return [[w["start"], w["end"], w["word"].strip()] for w in heard.get("words") or []]
+
+
+def letters(text):
+    t = unicodedata.normalize("NFD", text.lower())
+    return "".join(c for c in t if c.isalnum())
+
+
+def studio_line(said, text, brand, out):
+    """Up to three takes, the one that sounds closest to the text is kept. Returns [start, end, word]."""
+    best = None
+    for seed in (42, 7, 1):
+        out.write_bytes(studio("/v1/audio/speech", json.dumps({
+            "model": brand["voicestudio_model"], "voice": brand["voicestudio_voice"], "input": said, "language": brand["lang"],
+            "seed": seed, "num_step": 32, "response_format": "wav"}).encode()))
+        heard = transcribe(out, brand["lang"])
+        got = letters("".join(w[2] for w in heard))
+        score = max(difflib.SequenceMatcher(None, letters(t), got, autojunk=False).ratio() for t in (said, text))
+        if best is None or score > best[0]:
+            best = (score, out.read_bytes(), heard)
+        if score >= 0.97:
+            break
+    score, audio, heard = best
+    out.write_bytes(audio)
+    if not heard:
+        raise SystemExit("VoiceStudio returned no word times: install a speech recognition model (Whisper) in its Model Manager")
+    if score < 0.9:
+        print(f'WARNING: listen to this line, the voice may have misread it: "{text}"\n         heard: {" ".join(w[2] for w in heard)}')
+    return align(said, heard, out)
+
+
+def align(text, heard, wav):
+    """Times for every word of the text, from the words that were heard, moved onto the real sound."""
+    words = text.split()
+    times = [None] * len(words)
+    size = [max(1, len(letters(w))) for w in words]
+
+    def spread(ks, a, b):
+        total, pos = sum(size[k] for k in ks), a
+        for k in ks:
+            times[k] = [pos, pos + (b - a) * size[k] / total]
+            pos = times[k][1]
+
+    same = difflib.SequenceMatcher(None, [letters(w) for w in words], [letters(h[2]) for h in heard], autojunk=False)
+    for op, i1, i2, j1, j2 in same.get_opcodes():
+        if op == "equal":
+            for k in range(i2 - i1):
+                times[i1 + k] = list(heard[j1 + k][:2])
+        elif op == "replace":
+            spread(range(i1, i2), heard[j1][0], heard[j2 - 1][1])
+    loud = loud_frames(wav)
+    k = 0
+    while k < len(words):           # words nobody heard: between their neighbours
+        if times[k] is None:
+            end = next((j for j in range(k, len(words)) if times[j]), len(words))
+            spread(range(k, end), times[k - 1][1] if k else 0.0, times[end][0] if end < len(words) else len(loud) / 100)
+        k += 1
+    is_loud = lambda t: 0 <= int(t * 100) < len(loud) and loud[int(t * 100)]
+    for k, (s, e) in enumerate(times):
+        t = s
+        while t < min(e + 0.8, len(loud) / 100) and not is_loud(t):
+            t += 0.01
+        s = t if is_loud(t) else s
+        while e > s and not is_loud(e):
+            e -= 0.01
+        if k:
+            s = max(s, times[k - 1][0] + 0.02)
+            times[k - 1][1] = min(times[k - 1][1], s)
+        times[k] = [s, max(e + 0.03, s + 0.08)]
+    return [[s, e, w] for (s, e), w in zip(times, words)]
+
+
+# ---------- edge-tts ----------
 
 async def synth(text, voice, rate, out):
     """Writes the mp3 and returns [start, end, word] for every word, punctuation included."""
@@ -47,22 +166,47 @@ async def synth(text, voice, rate, out):
     return words
 
 
-def tighten(raw, out, words, longest=0.25):
-    """Cuts every pause longer than `longest` down to GAP and moves the word times accordingly."""
-    runs = []
-    for w in words:
-        if runs and w[0] - runs[-1][-1][1] <= longest:
-            runs[-1].append(w)
-        else:
-            runs.append([w])
+def loud_frames(f):
+    """True for every hundredth of a second in which something is heard."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    pcm = array.array("h", raw[:len(raw) // 2 * 2])
+    level = [(sum(x * x for x in pcm[i:i + 160:4]) / 40) ** 0.5 for i in range(0, len(pcm) - 159, 160)]
+    floor = max(max(level, default=0) * 0.04, 150)
+    return [x > floor for x in level]
+
+
+def tighten(raw, out, words, longest=0.3, margin=0.1):
+    """Shortens long pauses and moves the word times accordingly. Only real silence is cut, never on the word times
+    alone: they can be 0.1-0.2 s late, and a cut there would eat the first letters of a word."""
+    loud = loud_frames(raw)
+    if not any(loud):
+        raise SystemExit("the voice returned silence")
+
+    def silence(t0, t1):
+        best = run = (0, 0)
+        for i in range(max(0, int(t0 * 100)), min(len(loud), int(t1 * 100))):
+            run = (i + 1, i + 1) if loud[i] else (run[0] or i, i + 1)
+            best = max(best, run, key=lambda r: r[1] - r[0])
+        return best[0] / 100, best[1] / 100
+
+    start = max(0.0, loud.index(True) / 100 - margin)
+    end = (len(loud) - loud[::-1].index(True)) / 100 + 0.12
+    pieces, cur = [], []
+    for s, e, w in words:
+        if cur and s - cur[-1][1] > 0.12:
+            a, b = silence((cur[-1][0] + cur[-1][1]) / 2, (s + e) / 2)
+            if b - a > longest:
+                pieces.append((start, a + margin, cur))
+                start, cur, s = b - margin, [], min(b, e)
+        cur.append((s, e, w))
+    pieces.append((start, end, cur))
     chains, pos, moved = [], 0.0, []
-    for k, run in enumerate(runs):
-        a, b = max(0.0, run[0][0] - 0.06), run[-1][1] + 0.12
-        pad = GAP if k < len(runs) - 1 else 0
+    for k, (a, b, run) in enumerate(pieces):
+        pad = GAP if k < len(pieces) - 1 else 0
         chains.append(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,apad=pad_dur={pad}[s{k}]")
-        moved += [(pos + s - a, pos + e - a, w) for s, e, w in run]
+        moved += [(pos + max(0.0, s - a), pos + max(0.05, e - a), w) for s, e, w in run]
         pos += b - a + pad
-    chains.append("".join(f"[s{k}]" for k in range(len(runs))) + f"concat=n={len(runs)}:v=0:a=1[o]")
+    chains.append("".join(f"[s{k}]" for k in range(len(pieces))) + f"concat=n={len(pieces)}:v=0:a=1[o]")
     ffmpeg("-i", raw, "-filter_complex", ";".join(chains), "-map", "[o]", "-ar", "48000", out)
     return moved
 
@@ -79,14 +223,21 @@ def seconds(f):
 def narrate(scenes, brand, work):
     """Returns (seconds of each scene, voice.wav, words). Each scene lasts as long as its line."""
     lengths, lines, words, start = [], [], [], 0.0
+    own = bool(brand["voicestudio_voice"])
+    if own and not studio_running():
+        print(f"WARNING: VoiceStudio is not running at {VOICESTUDIO}: this reel uses the edge-tts voice instead. Open the app and run again.")
+        own = False
+    print(f"voice: VoiceStudio, {brand['voicestudio_voice']}" if own else f"voice: edge-tts, {brand['voice']}")
     for i, sc in enumerate(scenes):
-        text, said = sc["say"], spoken(sc["say"], brand["lang"])
-        raw, wav = work / f"line{i}.mp3", work / f"line{i}.wav"
-        timed = asyncio.run(synth(said, brand["voice"], brand["voice_rate"], raw))
+        text, said = sc["say"], spoken(sc["say"], brand)
+        raw, wav = work / f"raw{i}", work / f"line{i}.wav"
+        timed = studio_line(said, text, brand, raw) if own else asyncio.run(synth(said, brand["voice"], brand["voice_rate"], raw))
         if not timed:
             raise SystemExit(f"scene {i + 1}: the voice returned no words")
-        spelling = dict(zip(said.split(), text.split()))
-        timed = [(a, b, spelling.get(w, w)) for a, b, w in tighten(raw, wav, timed)]
+        timed, shown = tighten(raw, wav, timed), text.split()
+        # back to the original spelling: by position, or by word if the voice merged some
+        spelling = dict(zip(said.split(), shown))
+        timed = [(a, b, shown[k] if len(shown) == len(timed) else spelling.get(w, w)) for k, (a, b, w) in enumerate(timed)]
         words += [{"t": round(start + 0.1 + a, 3), "e": round(start + 0.1 + b, 3), "w": w, "s": i} for a, b, w in timed]
         lines.append((wav, start))
         lengths.append(round(max(seconds(wav) + PAD, sc.get("min", 0)), 2))

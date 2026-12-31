@@ -5,10 +5,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const it = lang === 'it';
 const file = (f: string) => `https://commons.wikimedia.org/wiki/File:${f}`;
-const sa4 = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const photos = [
   { cover: 'ASML', author: 'A ansems', page: file('ASML_headquarters_Veldhoven.jpg'), lic: it ? 'Pubblico dominio' : 'Public domain', url: '' },
-  { cover: 'Cloudflare', author: 'HaeB', page: file('Lava_lamp_wall_at_Cloudflare_office_-2.jpg'), lic: 'CC BY-SA 4.0', url: sa4 },
   { cover: it ? 'AI e tasse' : 'AI and taxes', author: 'BMW Werk Leipzig', page: file('BMW_Leipzig_MEDIA_050719_Download_Karosseriebau_max.jpg'), lic: 'CC BY-SA 2.0 DE', url: 'https://creativecommons.org/licenses/by-sa/2.0/de/' },
 ];
 ---
@@ -23,7 +21,7 @@ const photos = [
         <tbody>{photos.map((p) => <tr><td>{p.cover}</td><td><a href={p.page}>{p.author}</a></td><td>{p.url ? <a href={p.url}>{p.lic}</a> : p.lic}</td></tr>)}</tbody>
       </table>
       <p>{it ? 'Le foto vengono da Wikimedia Commons. Sono state ritagliate, sfumate e completate con titolo e marchio. Le copertine con foto CC BY-SA sono condivise con la stessa licenza della foto.' : 'The photos come from Wikimedia Commons. They have been cropped, faded and given a title and logo. Covers with CC BY-SA photos are shared under the same licence as the photo.'}</p>
-      <p>{it ? 'La copertina di Natale e la figura senza volto sono grafiche originali di Segnale.' : 'The Christmas cover and the faceless figure are original Segnale graphics.'}</p>
+      <p>{it ? 'Le altre copertine, le schermate ricostruite e la figura senza volto sono grafiche originali di Segnale.' : 'The other covers, the rebuilt screens and the faceless figure are original Segnale graphics.'}</p>
       <h2>{it ? 'Caratteri' : 'Typefaces'}</h2>
       <p><a href="https://github.com/jpt/barlow">Barlow Condensed</a> {it ? 'e' : 'and'} <a href="https://github.com/rsms/inter">Inter</a>, SIL Open Font License.</p>
       <h2>{it ? 'Marchi' : 'Trademarks'}</h2>

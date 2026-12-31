@@ -18,7 +18,7 @@ posts/YYYY-MM-DD-reel-topic/     reel.json, caption.txt, reel.mp4
 
 ## 0. First run
 
-If `brand.json` is missing, ask in one message: what the page is about and for whom, its name and handle, an accent colour, a logo (optional), which topics on which days. Then:
+If `brand.json` is missing, ask in one message: what the page is about and for whom, its name and handle, an accent colour, a logo (optional), the voice for Reels (the name of a VoiceStudio voice, or the backup one), which topics on which days. Then:
 
 1. Copy `$KIT/brand.example.json` to `brand.json` and fill it in. The background is dark, so the accent must be light or vivid: the engine warns you when it is hard to read.
 2. Write `editorial-line.md`: the page's promise in one sentence, the audience, 3-4 fixed topics with a calendar, one or two practical formats to alternate with news (step 1), the tone of voice with one right and one wrong example. Get it approved.
@@ -31,7 +31,7 @@ If `brand.json` is missing, ask in one message: what the page is about and for w
 - Search the news of the last 24-48 hours. If the person named a topic, use that one.
 - Pick the story the audience would save or send to a friend: a recognisable protagonist, a strong number, a concrete effect on the reader.
 - Stay inside the editorial line: every post must be about the page's fixed topics and matter to its audience. Drop stories that are true but off the line or niche.
-- Tutorials don't need a news hook: pick a tool that helps the audience and check commands, prices and features in the official documentation.
+- Tutorials don't need a news hook: pick a tool that helps the audience and check commands, prices and features in the official documentation. Go through the steps on the live page: menus and buttons change often.
 - A tutorial made only of words is useless: add at least 3 `visual` slides with an image that shows the step (a screenshot of a public official page, or a rebuilt screen of folders, files, chat or terminal, with "rebuilt screen" in the source). If there are different ways to do the same thing (for example from an app or from the command line), keep them apart.
 - No weekly recaps unless asked: every post brings something new.
 
@@ -105,7 +105,7 @@ Fix every `WARNING` and run it again. Then **open `slides/preview.png` and both 
 
 ## 6. Reel (when asked)
 
-A different topic from that day's carousel. 25-35 seconds, 5-6 scenes, a hook in the first sentence, a question at the end. The video shows only images and subtitles: the title goes on the cover.
+A different topic from that day's carousel. 25-35 seconds (a tutorial can run to 60), 5-6 scenes, a true hook in the first sentence, a question at the end. Do not repeat images from recent Reels, above all in the opening. The video shows only images and subtitles: the title goes on the cover.
 
 `reel.json` has a `cover` (`badge`, `title`, `image`, `image_position`) and `scenes`. Each scene has `say`, the line the voice reads (12-20 words, numbers spelled out), and **one** of these:
 
@@ -123,7 +123,7 @@ python3 $KIT/scripts/reel.py posts/<folder> --stills 1,6,12   # check the frames
 python3 $KIT/scripts/reel.py posts/<folder>                    # full video, a few minutes
 ```
 
-If the voice gets a word wrong, add a rule to `SAY` in `scripts/voice.py`.
+**Voice.** With `voicestudio_voice` in `brand.json`, VoiceStudio speaks, and it must be open on this computer. If it is closed the engine warns and uses the backup voice (edge-tts): tell the person, who can open the app and generate again. If the engine reports a misread line, listen to it. If the voice gets a word wrong, rephrase the sentence or add the word to `say` in `brand.json`. Only clone the person's own voice or one they have permission to use. If the page earns money, remind them that VoiceStudio's default model is not for commercial use.
 
 ## 7. Hand over
 
