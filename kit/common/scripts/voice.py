@@ -34,8 +34,12 @@ def spoken(text, brand):
 
 # ---------- VoiceStudio (https://github.com/debpalash/VoiceStudio), through its local OpenAI-compatible API ----------
 
+class Refused(SystemExit):
+    """VoiceStudio answered with an error. Without anyone catching it, the script stops and prints its message."""
+
+
 def studio(path, body=None, kind="application/json"):
-    """One call to the app. Raises OSError when it is not running, SystemExit with its own message when it refuses."""
+    """One call to the app. Raises OSError when it is not running, Refused when it answers with an error."""
     headers = {"Content-Type": kind} if body else {}
     if key := os.environ.get("VOICESTUDIO_API_KEY"):
         headers["Authorization"] = f"Bearer {key}"
@@ -45,7 +49,7 @@ def studio(path, body=None, kind="application/json"):
         with opener.open(urllib.request.Request(VOICESTUDIO + path, body, headers), timeout=600 if body else 5) as r:
             return r.read()
     except urllib.error.HTTPError as e:
-        raise SystemExit(f"VoiceStudio refused {path} ({e.code}): {e.read().decode(errors='replace')[:600]}")
+        raise Refused(f"VoiceStudio refused {path} ({e.code}): {e.read().decode(errors='replace')[:600]}")
 
 
 def studio_running():
@@ -57,13 +61,18 @@ def studio_running():
 
 
 def transcribe(wav, lang):
-    """[start, end, word] as VoiceStudio's own speech recognition hears the line."""
+    """[start, end, word] as VoiceStudio's own speech recognition hears the line. None if it has no model for it."""
     edge = uuid.uuid4().hex
     fields = {"model": "whisper-1", "language": lang, "response_format": "verbose_json", "timestamp_granularities[]": "word"}
     body = b"".join(f'--{edge}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items())
     body += f'--{edge}\r\nContent-Disposition: form-data; name="file"; filename="line.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()
     body += Path(wav).read_bytes() + f"\r\n--{edge}--\r\n".encode()
-    heard = json.loads(studio("/v1/audio/transcriptions", body, f"multipart/form-data; boundary={edge}"))
+    try:
+        heard = json.loads(studio("/v1/audio/transcriptions", body, f"multipart/form-data; boundary={edge}"))
+    except Refused as e:
+        if "(409)" in str(e):       # no speech-to-text model installed, or speech to text turned off
+            return None
+        raise
     return [[w["start"], w["end"], w["word"].strip()] for w in heard.get("words") or []]
 
 
@@ -80,6 +89,8 @@ def studio_line(said, text, brand, out):
             "model": brand["voicestudio_model"], "voice": brand["voicestudio_voice"], "input": said, "language": brand["lang"],
             "seed": seed, "num_step": 32, "response_format": "wav"}).encode()))
         heard = transcribe(out, brand["lang"])
+        if not heard:
+            return estimate(said, out)
         got = letters("".join(w[2] for w in heard))
         score = max(difflib.SequenceMatcher(None, letters(t), got, autojunk=False).ratio() for t in (said, text))
         if best is None or score > best[0]:
@@ -88,11 +99,59 @@ def studio_line(said, text, brand, out):
             break
     score, audio, heard = best
     out.write_bytes(audio)
-    if not heard:
-        raise SystemExit("VoiceStudio returned no word times: install a speech recognition model (Whisper) in its Model Manager")
     if score < 0.9:
         print(f'WARNING: listen to this line, the voice may have misread it: "{text}"\n         heard: {" ".join(w[2] for w in heard)}')
     return align(said, heard, out)
+
+
+estimated = []     # lines timed without speech recognition
+
+
+def estimate(text, wav):
+    """Approximate times without speech recognition: words share the sound by length, and each punctuation mark
+    is matched to the nearest real pause."""
+    estimated.append(text)
+    loud, words = loud_frames(wav), text.split()
+    if not any(loud):
+        raise SystemExit("the voice returned silence")
+    first, last = loud.index(True), len(loud) - loud[::-1].index(True)
+    pauses, i = [], first
+    while i < last:
+        j = i
+        while not loud[j]:
+            j += 1
+        if j - i >= 12:
+            pauses.append((i, j))
+        i = max(j, i + 1)
+    size = [len(letters(w)) + 1 for w in words]
+    speech = last - first - sum(b - a for a, b in pauses)
+    marks = [k for k, w in enumerate(words[:-1]) if w[-1] in ".,;:!?…"]
+
+    # pair marks and pauses in order, with the smallest total distance (in frames of speech, pauses left out)
+    at = [sum(size[:k + 1]) / sum(size) * speech for k in marks]
+    where = [a - first - sum(d - c for c, d in pauses[:n]) for n, (a, _) in enumerate(pauses)]
+    skip = 60
+    best = {(0, 0): (0, ())}
+    for m in range(len(marks) + 1):
+        for n in range(len(pauses) + 1):
+            options = [best[m, n]] if (m, n) in best else []
+            if m:
+                options.append((best[m - 1, n][0] + skip, best[m - 1, n][1]))
+            if n:
+                options.append((best[m, n - 1][0] + skip, best[m, n - 1][1]))
+            if m and n:
+                cost, pairs = best[m - 1, n - 1]
+                options.append((cost + abs(at[m - 1] - where[n - 1]), pairs + ((marks[m - 1], pauses[n - 1]),)))
+            best[m, n] = min(options)
+    out, k0, t0 = [], 0, first
+    for k1, (a, b) in (*best[len(marks), len(pauses)][1], (len(words) - 1, (last, last))):
+        total, pos = sum(size[k0:k1 + 1]), t0
+        for k in range(k0, k1 + 1):
+            end = pos + (a - t0) * size[k] / total
+            out.append([pos / 100, end / 100, words[k]])
+            pos = end
+        k0, t0 = k1 + 1, b
+    return out
 
 
 def align(text, heard, wav):
@@ -242,6 +301,9 @@ def narrate(scenes, brand, work):
         lines.append((wav, start))
         lengths.append(round(max(seconds(wav) + PAD, sc.get("min", 0)), 2))
         start += lengths[-1]
+    if estimated:
+        print("WARNING: VoiceStudio has no speech recognition model: subtitle timing is approximate and misread words are not "
+              "spotted. Install Whisper from its Model Catalogue for precise subtitles.")
     inputs = [x for wav, _ in lines for x in ("-i", wav)]
     delays = [f"[{k}:a]adelay={int(s * 1000 + 100)}:all=1[a{k}]" for k, (_, s) in enumerate(lines)]
     mix = "".join(f"[a{k}]" for k in range(len(lines))) + f"amix=inputs={len(lines)}:normalize=0,apad,atrim=0:{start:.2f},loudnorm=I=-16:TP=-1.5[o]"

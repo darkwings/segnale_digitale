@@ -47,7 +47,7 @@ In the kit, write the name of the voice in `brand.json` and keep the app open:
 }
 ```
 
-In `say` you list the words the voice gets wrong and how to say them. Subtitles keep the correct spelling.
+In `say` you list the words the voice gets wrong and how to say them. Subtitles keep the correct spelling. To get them perfectly in time, also install Whisper in VoiceStudio, the model that recognises words.
 
 If the field is empty or the app is closed, the kit uses a backup voice through [edge-tts](https://github.com/rany2/edge-tts), with nothing else to install. It is the voice in the example you see here.
 

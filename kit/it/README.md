@@ -26,7 +26,7 @@ I campi di `carousel.json` e `reel.json` sono spiegati in `SKILL.md`.
 
 ## La voce dei Reel
 
-Installa VoiceStudio (https://github.com/debpalash/VoiceStudio), crea una voce e scrivine il nome in `voicestudio_voice`, dentro `brand.json`. Tieni l'app aperta quando generi un Reel. Serve anche un modello di riconoscimento vocale (Whisper) installato nell'app: da lì arrivano i tempi dei sottotitoli.
+Installa VoiceStudio (https://github.com/debpalash/VoiceStudio), crea una voce e scrivine il nome in `voicestudio_voice`, dentro `brand.json`. Tieni l'app aperta quando generi un Reel. Per sottotitoli precisi installa nell'app anche un modello di riconoscimento vocale (Whisper, circa 3 GB, da Model Catalogue). Senza, il kit funziona lo stesso ma stima i tempi dalle pause e non si accorge delle parole lette male.
 
 Con il campo vuoto, o ad app chiusa, il kit usa edge-tts con la voce indicata in `voice`. Il motore scrive sempre quale voce ha usato.
 

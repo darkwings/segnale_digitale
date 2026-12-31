@@ -26,7 +26,7 @@ The fields of `carousel.json` and `reel.json` are explained in `SKILL.md`.
 
 ## The voice of your Reels
 
-Install VoiceStudio (https://github.com/debpalash/VoiceStudio), create a voice and write its name in `voicestudio_voice`, in `brand.json`. Keep the app open when you generate a Reel. You also need a speech recognition model (Whisper) installed in the app: subtitle timing comes from it.
+Install VoiceStudio (https://github.com/debpalash/VoiceStudio), create a voice and write its name in `voicestudio_voice`, in `brand.json`. Keep the app open when you generate a Reel. For precise subtitles, also install a speech recognition model in the app (Whisper, about 3 GB, from the Model Catalogue). Without it the kit still works, but it estimates the timing from the pauses and cannot spot misread words.
 
 With an empty field, or with the app closed, the kit uses edge-tts with the voice named in `voice`. The engine always prints which voice it used.
 

@@ -47,7 +47,7 @@ Nel kit basta scrivere il nome della voce in `brand.json` e tenere l'app aperta:
 }
 ```
 
-In `say` metti le parole che la voce sbaglia e come vanno dette. I sottotitoli restano scritti giusti.
+In `say` metti le parole che la voce sbaglia e come vanno dette. I sottotitoli restano scritti giusti. Per averli perfettamente a tempo, installa in VoiceStudio anche Whisper, il modello che riconosce le parole.
 
 Se il campo è vuoto o l'app è chiusa, il kit usa una voce di riserva con [edge-tts](https://github.com/rany2/edge-tts), senza installare altro. È la voce dell'esempio che vedi qui.
 
