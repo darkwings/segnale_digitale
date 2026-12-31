@@ -13,7 +13,7 @@ from brand import base_css, camera, count_words, load_brand, mark_html, plain, r
 
 W, H, STORY_H = 1080, 1350, 1920
 MAX_COVER, MAX_SLIDE = 12, 30
-TYPES = ("cover", "text", "number", "list", "why", "end")
+TYPES = ("cover", "text", "number", "list", "visual", "why", "end")
 
 CSS = r"""
 .s,.st{position:relative;width:1080px;background:var(--ink);color:#fff;overflow:hidden;font-family:var(--fb)}
@@ -25,6 +25,10 @@ h1,h2,.big{font-family:var(--fd);font-weight:800;text-transform:uppercase;margin
 .prog i{display:block;height:100%;background:var(--accent);border-radius:9px}
 .src{position:absolute;left:var(--m);right:var(--m);bottom:84px;font:500 22px/1.3 var(--fb);color:var(--muted)}
 .box{position:absolute;left:var(--m);right:var(--m);top:190px;bottom:150px;display:flex;flex-direction:column;justify-content:center}
+.vbox{position:absolute;left:var(--m);right:var(--m);top:170px;height:250px;display:flex;flex-direction:column;justify-content:flex-end}
+.vbox .vb{font:500 36px/1.3 var(--fb);margin:18px 0 0}
+.fig{position:absolute;left:var(--m);right:var(--m);top:450px;bottom:140px;display:flex;align-items:center;justify-content:center}
+.fig img{max-width:100%;max-height:100%;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
 .kick{font:700 34px/1.1 var(--fd);letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
 h2{font-size:96px;line-height:.98}
 .body{font:500 46px/1.32 var(--fb);margin:40px 0 0}b{font-weight:700}
@@ -89,6 +93,12 @@ def slide_html(sl, i, n, data, base, brand):
     if kind == "end":
         return f'''<div class="s end">{mark_html(brand, "endmark")}
 <h2>{rich(sl.get("title", brand["tagline"]))}</h2><p>{html.escape(sl.get("body", brand["end_cta"]))}</p>{prog}</div>'''
+    if kind == "visual":
+        # tutorial slide: short title + an image that shows the step (screenshot, folder, file, terminal)
+        img = (base / sl["image"]).resolve().as_uri()
+        vb = f'<p class="vb">{rich(sl["body"])}</p>' if sl.get("body") else ""
+        return f'''<div class="s">{frame}<div class="vbox" data-fit>{kick}<h2 data-shrink="58">{rich(sl["title"])}</h2>{vb}</div>
+<div class="fig"><img src="{img}" alt=""></div>{src}{prog}</div>'''
     if kind == "number":
         bars, card = sl.get("bars") or [], ""
         if bars:
@@ -164,7 +174,7 @@ def check(data, base):
         if kind not in TYPES:
             err.append(f"slide {i}: unknown type '{kind}' (use {', '.join(TYPES)})")
             continue
-        need = {"cover": ["title"], "text": ["title"], "why": ["title"], "number": ["number"], "list": ["title", "items"]}.get(kind, [])
+        need = {"cover": ["title"], "text": ["title"], "why": ["title"], "number": ["number"], "list": ["title", "items"], "visual": ["title", "image"]}.get(kind, [])
         err += [f"slide {i}: '{k}' is missing" for k in need if not sl.get(k)]
         err += [f"slide {i}: file not found: {sl[k]}" for k in ("image", "logo") if sl.get(k) and not (base / sl[k]).exists()]
         n = count_words(sl.get("title"), sl.get("body"), *sl.get("items", []))

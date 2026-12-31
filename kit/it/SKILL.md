@@ -32,6 +32,7 @@ Se manca `brand.json`, chiedi in un solo messaggio: di cosa parla la pagina e a 
 - Scegli quella che il pubblico salverebbe o manderebbe a un amico: un protagonista riconoscibile, un numero forte, un effetto concreto su chi legge.
 - Resta dentro la linea editoriale: ogni post deve parlare dei temi fissi della pagina e avere ricaduta sul suo pubblico. Scarta le notizie vere ma fuori linea o di nicchia.
 - I tutorial non hanno bisogno di una notizia del giorno: scegli uno strumento utile al pubblico e verifica comandi, prezzi e funzioni sulla documentazione ufficiale.
+- Un tutorial fatto di sole parole non serve: metti almeno 3 slide `visual` con un'immagine che mostra il passo (schermata di una pagina ufficiale pubblica, oppure una schermata ricostruita di cartelle, file, chat o terminale, con "schermata ricostruita" nella fonte). Se ci sono strade diverse per fare la stessa cosa (per esempio da un'app o da riga di comando), tienile separate.
 - Niente riepiloghi della settimana, salvo richiesta: ogni post porta un contenuto nuovo.
 
 **Formati pratici**, circa 2 volte a settimana in tutto, come carosello o come Reel, se la linea editoriale li prevede:
@@ -81,6 +82,7 @@ Crea `carousel.json`. Otto slide sono una buona misura:
 | `text`, `why` | `kicker`, `title`, `body`, `source` |
 | `number` | `kicker`, `number`, `body`, `bars` (`label`, `value`, `display`, `hi`), `source` |
 | `list` | `kicker`, `title`, `items`, `source` |
+| `visual` | `kicker`, `title`, `body` (massimo 20 parole), `image` (larga circa 920 px), `source` |
 | `end` | `title`, `body` (facoltativi) |
 
 Nei testi `[parole]` = colore d'accento, `**parole**` = grassetto. Massimo **30 parole** per slide interna. Una slide, un'idea. Frasi brevi, seconda persona, numeri precisi. Le barre solo se le unità si possono confrontare.

@@ -33,6 +33,12 @@ prompt: Create the carousel for this story, in 8 slides. Respect the word limits
 - **Page number and progress bar.** They show how much is left and invite people to finish.
 - **Redrawn charts**, never screenshots of the source.
 
+## In tutorials, images
+
+A tutorial made only of words teaches nothing. If the post explains how to do something, at least three inner slides show the step with an image: the folder where a file goes, what the file contains, the chat or the terminal with the command. Use screenshots of public official pages, or rebuild the screen and write "rebuilt screen" in the source. If there are two different ways, for example from the app or from the command line, keep them apart and say so in the title.
+
+In the kit this is the `visual` slide: a short title at the top, one line of explanation and the large image below.
+
 ## Write the content, not the layout
 
 With the kit you write only the text, in a `carousel.json` file. Words inside `[ ]` take the accent colour.

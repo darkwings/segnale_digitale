@@ -32,6 +32,7 @@ If `brand.json` is missing, ask in one message: what the page is about and for w
 - Pick the story the audience would save or send to a friend: a recognisable protagonist, a strong number, a concrete effect on the reader.
 - Stay inside the editorial line: every post must be about the page's fixed topics and matter to its audience. Drop stories that are true but off the line or niche.
 - Tutorials don't need a news hook: pick a tool that helps the audience and check commands, prices and features in the official documentation.
+- A tutorial made only of words is useless: add at least 3 `visual` slides with an image that shows the step (a screenshot of a public official page, or a rebuilt screen of folders, files, chat or terminal, with "rebuilt screen" in the source). If there are different ways to do the same thing (for example from an app or from the command line), keep them apart.
 - No weekly recaps unless asked: every post brings something new.
 
 **Practical formats**, about twice a week in total, as a carousel or a Reel, if the editorial line includes them:
@@ -81,6 +82,7 @@ Create `carousel.json`. Eight slides is a good length:
 | `text`, `why` | `kicker`, `title`, `body`, `source` |
 | `number` | `kicker`, `number`, `body`, `bars` (`label`, `value`, `display`, `hi`), `source` |
 | `list` | `kicker`, `title`, `items`, `source` |
+| `visual` | `kicker`, `title`, `body` (20 words at most), `image` (about 920 px wide), `source` |
 | `end` | `title`, `body` (optional) |
 
 In texts, `[words]` = accent colour, `**words**` = bold. **30 words** at most per inner slide. One slide, one idea. Short sentences, second person, precise numbers. Use bars only when the units can be compared.

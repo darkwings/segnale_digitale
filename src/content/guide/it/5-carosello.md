@@ -33,6 +33,12 @@ prompt: Crea il carosello su questa notizia, in 8 slide. Rispetta i limiti di pa
 - **Numero di pagina e barra in basso.** Dicono quanto manca e invitano a finire.
 - **Grafici ridisegnati**, mai screenshot della fonte.
 
+## Nei tutorial, le immagini
+
+Un tutorial fatto di sole parole non insegna niente. Se il post spiega come si fa una cosa, almeno tre slide interne mostrano il passo con un'immagine: la cartella dove va un file, il contenuto del file, la chat o il terminale con il comando. Usa schermate di pagine ufficiali pubbliche, oppure ricostruisci la schermata e scrivi "schermata ricostruita" nella fonte. Se ci sono due strade diverse, per esempio dall'app o dalla riga di comando, tienile separate e dillo nel titolo.
+
+Nel kit è la slide `visual`: un titolo breve in alto, una riga di spiegazione e sotto l'immagine grande.
+
 ## Scrivi il contenuto, non l'impaginazione
 
 Con il kit scrivi solo il testo, in un file `carousel.json`. Le parole tra `[ ]` prendono il colore d'accento.
